@@ -8,7 +8,7 @@
 <style>
   @page { size: A4; margin: 0; }
   :root {
-    --ink: #0c0c0e; --muted: #5d5d68; --line: #dcdce2; --soft: #f3f3f5; --accent: #ec5212; --accent-soft: #fdeee7;
+    --ink: #0c0c0e; --muted: #5d5d68; --line: #dcdce2; --soft: #f3f3f5; --accent: #e84142; --accent-soft: #fdecec;
     --ok: #167f45; --warn: #a86800; --bad: #c42626; --dark: #0b0b0d;
   }
   * { box-sizing: border-box; }
@@ -50,7 +50,7 @@
   .pill { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 7.5pt; padding: .3mm 2mm; border-radius: 99px; border: 1px solid; }
   .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
   pre { font-family: "IBM Plex Mono", monospace; font-size: 8.6pt; background: var(--dark); color: #e8e8e4; border-radius: 6px; padding: 4mm 5mm; margin: 2mm 0 4mm; white-space: pre-wrap; line-height: 1.6; }
-  pre .c { color: #8b8b94; } pre .a { color: #ff7a45; }
+  pre .c { color: #8b8b94; } pre .a { color: #ff6b6b; }
   .steps { counter-reset: s; list-style: none; padding: 0; }
   .steps li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2mm; }
   .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: .5mm; font-family: "IBM Plex Mono", monospace; font-size: 8pt; color: var(--accent); }
@@ -59,7 +59,7 @@
   /* Cover */
   .cover { background: var(--dark); color: #ecece8; padding: 22mm 20mm; display: flex; flex-direction: column; }
   .cover .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 12mm 12mm; }
-  .cover .glow { position: absolute; left: -60mm; top: -50mm; width: 220mm; height: 140mm; background: radial-gradient(closest-side, rgba(255,98,36,.28), transparent); transform: rotate(-20deg); }
+  .cover .glow { position: absolute; left: -60mm; top: -50mm; width: 220mm; height: 140mm; background: radial-gradient(closest-side, rgba(232,65,66,.32), transparent); transform: rotate(-20deg); }
   .cover > * { position: relative; }
   .flap { display: flex; gap: 2.4mm; margin: 26mm 0 12mm; }
   .flap span { font-family: "Anton", sans-serif; font-size: 78pt; line-height: 1; width: 30mm; text-align: center; background: #ecece8; color: var(--dark); border-radius: 2.2mm; padding: 2mm 0 1mm; position: relative; }
@@ -160,7 +160,7 @@
     <g font-size="10.5">
       <rect x="4" y="14" width="150" height="64" rx="6" fill="#fff" stroke="#dcdce2"/><text x="16" y="34" font-weight="600">Block 101</text><text x="16" y="52" fill="#5d5d68" font-size="9.5">prev: 0x8f2a…</text><text x="16" y="68" fill="#5d5d68" font-size="9.5">txs: 14 payments</text>
       <rect x="224" y="14" width="150" height="64" rx="6" fill="#fff" stroke="#dcdce2"/><text x="236" y="34" font-weight="600">Block 102</text><text x="236" y="52" fill="#5d5d68" font-size="9.5">prev: hash(101)</text><text x="236" y="68" fill="#5d5d68" font-size="9.5">txs: 9 payments</text>
-      <rect x="444" y="14" width="150" height="64" rx="6" fill="#fdeee7" stroke="#ec5212"/><text x="456" y="34" font-weight="600">Block 103</text><text x="456" y="52" fill="#5d5d68" font-size="9.5">prev: hash(102)</text><text x="456" y="68" fill="#5d5d68" font-size="9.5">txs: your payment</text>
+      <rect x="444" y="14" width="150" height="64" rx="6" fill="#fdecec" stroke="#e84142"/><text x="456" y="34" font-weight="600">Block 103</text><text x="456" y="52" fill="#5d5d68" font-size="9.5">prev: hash(102)</text><text x="456" y="68" fill="#5d5d68" font-size="9.5">txs: your payment</text>
       <line x1="154" y1="46" x2="220" y2="46" stroke="#0c0c0e" marker-end="url(#ar)"/><line x1="374" y1="46" x2="440" y2="46" stroke="#0c0c0e" marker-end="url(#ar)"/>
     </g>
   </svg>
@@ -258,11 +258,11 @@
   <svg viewBox="0 0 600 250" width="100%" style="margin:1mm 0 4mm">
     <defs>
       <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0c0c0e"/></marker>
-      <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5212"/></marker>
+      <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#e84142"/></marker>
     </defs>
     <g font-size="11">
       <rect x="10" y="10" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="24" y="33" font-weight="600">Owner</text><text x="24" y="52" fill="#5d5d68" font-size="9.5">wallet · sets the rules</text>
-      <rect x="225" y="92" width="150" height="66" rx="6" fill="#fdeee7" stroke="#ec5212"/><text x="239" y="116" font-weight="600">LeashVault</text><text x="239" y="134" fill="#5d5d68" font-size="9.5">contract on Avalanche</text><text x="239" y="148" fill="#5d5d68" font-size="9.5">holds funds · checks rules</text>
+      <rect x="225" y="92" width="150" height="66" rx="6" fill="#fdecec" stroke="#e84142"/><text x="239" y="116" font-weight="600">LeashVault</text><text x="239" y="134" fill="#5d5d68" font-size="9.5">contract on Avalanche</text><text x="239" y="148" fill="#5d5d68" font-size="9.5">holds funds · checks rules</text>
       <rect x="10" y="182" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="24" y="205" font-weight="600">Agent</text><text x="24" y="224" fill="#5d5d68" font-size="9.5">own key · holds no money</text>
       <rect x="440" y="182" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="454" y="205" font-weight="600">Seller (paid API)</text><text x="454" y="224" fill="#5d5d68" font-size="9.5">charges per request</text>
       <rect x="440" y="10" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="454" y="33" font-weight="600">Facilitator</text><text x="454" y="52" fill="#5d5d68" font-size="9.5">submits payments · pays gas</text>
@@ -270,8 +270,8 @@
       <line x1="160" y1="211" x2="436" y2="211" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="230" y="204" fill="#5d5d68" font-size="9">1. request · 3. signed intent</text>
       <line x1="436" y1="226" x2="164" y2="226" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="232" y="242" fill="#5d5d68" font-size="9">2. 402 price · 6. data + receipt</text>
       <line x1="515" y1="182" x2="515" y2="72" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="522" y="130" fill="#5d5d68" font-size="9">4. settle</text>
-      <path d="M440 50 C 400 60, 390 80, 372 98" fill="none" stroke="#ec5212" marker-end="url(#a3)"/><text x="404" y="86" fill="#ec5212" font-size="9">5. pay()</text>
-      <path d="M375 140 C 420 150, 440 165, 470 180" fill="none" stroke="#ec5212" stroke-dasharray="3 3" marker-end="url(#a3)"/><text x="395" y="170" fill="#ec5212" font-size="9">money</text>
+      <path d="M440 50 C 400 60, 390 80, 372 98" fill="none" stroke="#e84142" marker-end="url(#a3)"/><text x="404" y="86" fill="#e84142" font-size="9">5. pay()</text>
+      <path d="M375 140 C 420 150, 440 165, 470 180" fill="none" stroke="#e84142" stroke-dasharray="3 3" marker-end="url(#a3)"/><text x="395" y="170" fill="#e84142" font-size="9">money</text>
     </g>
   </svg>
 
@@ -359,21 +359,37 @@
 <section class="page">
   <p class="eyebrow"><b>06</b> / Tour of the website</p>
   <h2>The landing page</h2>
-  <p class="lead">Explains Leash in under a minute. Everything on it is read live from the chain.</p>
+  <p class="lead">Explains Leash in a few scrolls. Every number on it is read live from the chain.</p>
   <img class="shot" style="width:86%" src="img/home-hero-dark.png">
-  <p class="shot-cap">Hero · the demo agent's live rules on the right · real payments scrolling below</p>
+  <p class="shot-cap">Hero · the split-flap LEASH board and the one-line pitch</p>
   <div class="grid2">
-    <div><img class="shot" src="img/home-rules-dark.png"><p class="shot-cap">01 Rules · the five controls</p></div>
-    <div><img class="shot" src="img/home-flow-dark.png"><p class="shot-cap">02 Flow · steps and a real run</p></div>
+    <div><img class="shot" src="img/home-idea-dark.png"><p class="shot-cap">01 The basic idea · who's involved</p></div>
+    <div><img class="shot" src="img/home-rules-dark.png"><p class="shot-cap">01.1 Five rules, each with a visual</p></div>
   </div>
   <table>
     <tr><th>Section</th><th>What it shows</th></tr>
-    <tr><td>Hero</td><td>The one-line pitch and the public demo agent's rules, read from the contract</td></tr>
+    <tr><td>Hero</td><td>The pitch and links to the live demo and the dashboard</td></tr>
+    <tr><td>01 The basic idea</td><td>An animated map of owner, agent, seller and vault, with one line on each</td></tr>
+    <tr><td>01.1 Five rules</td><td>A tabbed explorer: each rule gets an explanation, three points and a small visual</td></tr>
+  </table>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>06</b></span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow"><b>06</b> / Tour of the website</p>
+  <h2>The landing page, continued</h2>
+  <img class="shot" style="width:86%" src="img/home-flow-dark.png">
+  <p class="shot-cap">02 How a payment works · steps through all six hops of one paid call</p>
+  <div class="grid2">
+    <div><img class="shot" src="img/home-outcomes-dark.png"><p class="shot-cap">02.1 The three possible outcomes</p></div>
+    <div><img class="shot" src="img/home-live-dark.png"><p class="shot-cap">03 Proof it works · live totals</p></div>
+  </div>
+  <table>
+    <tr><th>Section</th><th>What it shows</th></tr>
     <tr><td>Latest payments</td><td>A live ticker of real payments; each opens on Snowtrace</td></tr>
-    <tr><td>01 Rules</td><td>The five controls an owner can set</td></tr>
-    <tr><td>02 Flow</td><td>The x402 payment steps and a terminal replay of a real demo run</td></tr>
-    <tr><td>03 Live</td><td>Running totals from the chain: payments, volume, agents, approvals</td></tr>
-    <tr><td>04 Build</td><td>The few lines of code a developer needs</td></tr>
+    <tr><td>02 How a payment works</td><td>A sequence diagram across agent, seller API, facilitator and vault, with a plain-language card per step</td></tr>
+    <tr><td>02.1 Outcomes</td><td>Paid instantly, waits for you, or refused, beside a replay of a real run</td></tr>
+    <tr><td>03 Proof it works</td><td>Payments, volume, agents and approvals from the contract, plus three key facts</td></tr>
   </table>
   <div class="folio"><span>Leash · Complete guide</span><span><b>06</b></span></div>
 </section>
@@ -404,7 +420,7 @@
   <h2>Dashboard and docs</h2>
   <div class="grid2">
     <div><img class="shot" src="img/dashboard-light.png"><p class="shot-cap">Dashboard before connecting a wallet</p></div>
-    <div><img class="shot" src="img/docs-light.png"><p class="shot-cap">Developer docs</p></div>
+    <div><img class="shot" src="img/docs-light.png"><p class="shot-cap">Developer docs · step-by-step quickstart</p></div>
   </div>
   <h3>The dashboard (for owners)</h3>
   <p>Connect a wallet such as MetaMask or Core and you get your agents' treasury:</p>
@@ -417,10 +433,10 @@
     <li><b>Activity.</b> Every deposit, payment and rule change, read straight from the chain.</li>
   </ul>
   <h3>The docs (for developers)</h3>
-  <p>Contract addresses, copy-paste code for agents and sellers, the exact message an agent signs, and the list of checks the vault runs.</p>
+  <p>Eight pages in a classic docs layout, with a sidebar, search and an "On this page" list: Overview, a step-by-step Quickstart, How Leash works, guides for building a paying agent and charging for an API, the facilitator, and references for the contract and the x402 scheme. Code is syntax-highlighted, labelled by language, copyable, and tabbed where there are variants (pnpm, npm, yarn; Next.js, Hono).</p>
   <div class="grid2" style="margin-top:4mm">
-    <div><img class="shot" src="img/home-live-light.png"><p class="shot-cap">Light theme · live totals from the chain</p></div>
-    <div style="display:flex;gap:4mm;align-items:flex-start"><img class="shot" style="width:45%" src="img/mobile-hero-dark.png"><p class="muted" style="font-size:9pt">Every page works on phones and in both light and dark mode. The theme follows your system until you pick one with the toggle in the header.</p></div>
+    <div><img class="shot" src="img/home-hero-light.png"><p class="shot-cap">Light theme</p></div>
+    <div style="display:flex;gap:4mm;align-items:flex-start"><img class="shot" style="width:34%" src="img/mobile-hero-dark.png"><p class="muted" style="font-size:9pt">Every page works on phones and in both light and dark mode. The theme follows your system until you pick one with the toggle in the header.</p></div>
   </div>
   <div class="folio"><span>Leash · Complete guide</span><span><b>06</b></span></div>
 </section>
