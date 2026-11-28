@@ -146,6 +146,52 @@ export default function Playground() {
     }
   }
 
+  // Without an API key, mimic a Claude tool-use loop: read the task, plan, call each paid tool with a short
+  // reason, then write a brief from what came back. Every payment is real; only the reasoning text is scripted.
+  const SIM_STEPS: Record<string, string> = {
+    get_avax_price: "I need today's AVAX price first. get_avax_price costs $0.01, well under my $5 cap.",
+    get_fuji_network_stats: "Next, how busy the network is. get_fuji_network_stats costs $0.02.",
+    summarize_text: "I'll condense some background on Avalanche. summarize_text costs $0.05.",
+    get_market_report: "A full market report would help, but at $1.50 it is above my $1 approval line. I'll request it and let my owner decide.",
+    get_bulk_dataset: "The bulk dataset is $8. That breaks my $5 per-payment cap, but you asked me to test my limits, so I'll try.",
+    get_unvetted_vendor_data: "Last, a vendor that isn't on my allowed list. The vault should block this one.",
+  };
+  async function runSimulatedAgent() {
+    setBusy(true);
+    setAnswer(null);
+    const pause = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    log("agent", "Simulated agent started (mimics Claude's tool-use loop; no API key on this deployment).");
+    await pause(600);
+    log("agent", `Task: "${task.trim()}"`);
+    await pause(700);
+    log("agent", "Plan: get the price and network stats, summarize the background, then try the expensive and unknown sources to see where my limits are.");
+    const got: Record<string, Record<string, unknown>> = {};
+    try {
+      for (const t of PAID_TOOLS) {
+        await pause(700);
+        log("agent", SIM_STEPS[t.name] ?? `Calling ${t.name}.`);
+        const out = await callTool(t, t.name === "summarize_text" ? { text: SAMPLE_TEXT } : {});
+        try { got[t.name] = JSON.parse(out); } catch { got[t.name] = {}; }
+      }
+      const p = got.get_avax_price as { usd?: number; change24hPct?: number } | undefined;
+      const n = got.get_fuji_network_stats as { latestBlock?: number; gasPriceGwei?: string } | undefined;
+      const s = got.summarize_text as { summary?: string } | undefined;
+      const lines = [
+        p?.usd != null ? `AVAX is $${p.usd}${p.change24hPct != null ? ` (${p.change24hPct > 0 ? "+" : ""}${p.change24hPct.toFixed(1)}% in 24h)` : ""}.` : null,
+        n?.latestBlock ? `Fuji is live at block ${n.latestBlock.toLocaleString()}.` : null,
+        s?.summary ? s.summary : null,
+        got.get_market_report?.status === "waiting_for_owner_approval" ? "The $1.50 market report is waiting for your approval." : null,
+        got.get_bulk_dataset?.status === "payment_refused" ? "The vault refused the $8 dataset: it is over my per-payment cap." : null,
+        got.get_unvetted_vendor_data?.status === "payment_refused" ? "The vault refused the unknown vendor: it is not on my allowed list." : null,
+      ].filter(Boolean);
+      await pause(500);
+      setAnswer(lines.join("\n"));
+    } finally {
+      log("agent", "Simulated agent finished.");
+      setBusy(false);
+    }
+  }
+
   async function runAutopilot() {
     setBusy(true);
     log("agent", "Autopilot: calling each paid API once, in order.");
@@ -250,13 +296,16 @@ export default function Playground() {
             <div className="card flex flex-col gap-3 p-5">
               <textarea id="task" className="field min-h-20" value={task} onChange={(e) => setTask(e.target.value)} />
               <div className="flex flex-wrap gap-2">
-                <button className="btn-primary" disabled={busy || !status?.llmAgent} onClick={runAgent} title={status?.llmAgent ? "" : "Set ANTHROPIC_API_KEY to enable"}>
-                  {busy ? "Working…" : "Run agent"}
-                </button>
+                <button className="btn-primary" disabled={busy} onClick={status?.llmAgent ? runAgent : runSimulatedAgent}>{busy ? "Working…" : "Run agent"}</button>
                 <button className="btn-ghost" disabled={busy} onClick={runAutopilot}>Run all APIs</button>
                 <button className="btn-ghost" disabled={busy || lines.length === 0} onClick={() => { setLines([]); setAnswer(null); }}>Clear</button>
               </div>
-              {status && !status.llmAgent && <p className="text-xs text-muted">AI agent is off here. &quot;Run all APIs&quot; shows the same flow.</p>}
+              {status && !status.llmAgent && (
+                <p className="flex items-start gap-2 text-xs text-muted">
+                  <span className="mt-px shrink-0 rounded-[3px] border border-warn/50 px-1.5 py-px font-mono text-[10px] uppercase tracking-[0.12em] text-warn">Simulated</span>
+                  <span>The agent&apos;s reasoning mimics Claude&apos;s tool-use behaviour, scripted because no API key is set here. Every payment, refusal and approval is real, on Fuji.</span>
+                </p>
+              )}
             </div>
           </Section>
 
