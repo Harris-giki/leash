@@ -5,7 +5,7 @@ import { createPublicClient, decodeEventLog, http, type Address, type Hex } from
 import { leashVaultAbi } from "@leash/sdk";
 import { config, isDeployed } from "./config";
 
-export const browserClient = createPublicClient({ chain: config.chain, transport: http(config.rpcUrl) });
+export const browserClient = createPublicClient({ chain: config.chain, transport: http(config.browserRpcUrl, { batch: { wait: 20 } }) });
 
 export interface VaultEvent {
   name: string;

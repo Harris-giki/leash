@@ -7,6 +7,8 @@ export const config = {
   chain: avalancheFuji,
   network: "avalanche-fuji" as const,
   rpcUrl: process.env.NEXT_PUBLIC_FUJI_RPC_URL || "https://api.avax-test.network/ext/bc/C/rpc",
+  /** Browser reads go through our same-origin proxy (the public RPC can drop CORS headers). */
+  browserRpcUrl: "/api/rpc",
   explorer: "https://testnet.snowtrace.io",
   vault: (process.env.NEXT_PUBLIC_LEASH_VAULT || deployment.vault) as Address,
   token: (process.env.NEXT_PUBLIC_LEASH_TOKEN || deployment.token) as Address,
