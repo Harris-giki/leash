@@ -1,0 +1,14 @@
+{
+  "name": "leash",
+  "private": true,
+  "version": "1.0.0",
+  "description": "On-chain wallets with spending rules for AI agents, paid per request over x402, on Avalanche.",
+  "license": "MIT",
+  "packageManager": "pnpm@10.18.0",
+  "scripts": {
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "contracts:test": "pnpm --filter @leash/contracts test",
+    "dev": "pnpm --filter @leash/web dev"
+  }
+}
