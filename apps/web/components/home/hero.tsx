@@ -23,12 +23,12 @@ export function Hero() {
         </div>
 
         <h1 className="sr-only">Leash: spending rules for AI agents</h1>
-        <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-12">
-          <div className="order-2 lg:order-1">
+        <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.05fr] lg:gap-12">
+          <div className="order-2">
             <VideoDemo />
           </div>
 
-          <div className="order-1 flex flex-col gap-7 lg:order-2">
+          <div className="order-1 flex flex-col gap-7">
             <div className="font-wordmark text-[clamp(72px,13vw,150px)] leading-none" aria-hidden="true">
               <SplitFlap text="LEASH" delay={150} />
             </div>
