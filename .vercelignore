@@ -1,0 +1,9 @@
+node_modules
+**/node_modules
+.next
+**/.next
+.vercel
+packages/contracts/artifacts
+packages/contracts/cache
+packages/contracts/typechain-types
+coverage
