@@ -1,0 +1,10 @@
+{
+  "network": "fuji",
+  "chainId": 43113,
+  "vault": "0x0000000000000000000000000000000000000000",
+  "token": "0x0000000000000000000000000000000000000000",
+  "tokenKind": "TestUSDC",
+  "deployBlock": 0,
+  "merchant": "0x7836F4948F68C50Ed9645D6610D2CE62414b2b9E",
+  "identityRegistry": "0x8004A818BFB912233c491871b3d84c89A494BD9e"
+}
