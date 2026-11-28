@@ -1,0 +1,19 @@
+{
+  "name": "@leash/example-agent",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "tsx index.ts",
+    "test": "echo 'run pnpm start against a running app'"
+  },
+  "dependencies": {
+    "@leash/sdk": "workspace:*",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,5 +1,12 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Trace dependencies from the monorepo root so pnpm workspace packages are bundled.
+  outputFileTracingRoot: root,
   transpilePackages: ["@leash/sdk"],
   reactStrictMode: true,
   poweredByHeader: false,

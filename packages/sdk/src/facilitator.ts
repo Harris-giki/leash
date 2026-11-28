@@ -1,6 +1,4 @@
 import {
-  BaseError,
-  ContractFunctionRevertedError,
   decodeEventLog,
   type Address,
   type Chain,
@@ -30,26 +28,27 @@ export interface FacilitatorConfig {
   chain: Chain;
 }
 
-/** Turn a revert from LeashVault into a short, readable reason. */
-export function explainVaultError(err: unknown): string {
-  if (err instanceof BaseError) {
-    const revert = err.walk((e) => e instanceof ContractFunctionRevertedError);
-    if (revert instanceof ContractFunctionRevertedError) {
-      const name = revert.data?.errorName;
-      if (name) return VAULT_ERROR_MESSAGES[name] ?? name;
-    }
-    return err.shortMessage;
-  }
-  return err instanceof Error ? err.message : String(err);
-}
+type ErrLike = { name?: string; shortMessage?: string; message?: string; cause?: unknown; data?: { errorName?: string } };
 
-/** Error name only, for machine-readable `invalidReason` fields. */
+/**
+ * Find the decoded custom error in a viem error chain. Walks `cause` by name rather than
+ * `instanceof`, so it works when an app bundles its own copy of viem.
+ */
 export function vaultErrorName(err: unknown): string | undefined {
-  if (err instanceof BaseError) {
-    const revert = err.walk((e) => e instanceof ContractFunctionRevertedError);
-    if (revert instanceof ContractFunctionRevertedError) return revert.data?.errorName;
+  let e = err as ErrLike | undefined;
+  for (let i = 0; e && i < 10; i++) {
+    if (e.name === "ContractFunctionRevertedError" && e.data?.errorName) return e.data.errorName;
+    e = e.cause as ErrLike | undefined;
   }
   return undefined;
+}
+
+/** Turn a revert from LeashVault into a short, readable reason. */
+export function explainVaultError(err: unknown): string {
+  const name = vaultErrorName(err);
+  if (name) return VAULT_ERROR_MESSAGES[name] ?? name;
+  const e = err as ErrLike | undefined;
+  return e?.shortMessage ?? e?.message ?? String(err);
 }
 
 /**
@@ -136,7 +135,6 @@ export function createFacilitator(cfg: FacilitatorConfig) {
         status: "paid",
         transaction: null,
         errorReason: vaultErrorName(err) ?? explainVaultError(err),
-        ...(process.env.LEASH_DEBUG ? { debug: String(err) } : {}),
       };
     }
   }

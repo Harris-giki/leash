@@ -206,11 +206,11 @@ export function withPayment<Ctx = unknown>(
   handler: (req: Request, ctx: Ctx, settlement: SettlementResponse | null) => Promise<Response> | Response,
   resolveResourceUrl?: (req: Request) => string,
 ) {
-  return async (req: Request, ctx: Ctx): Promise<Response> => {
+  return async (req: Request, ctx?: Ctx): Promise<Response> => {
     const config = typeof cfg === "function" ? cfg() : cfg;
     const result = await chargeRequest(config, req, opts, resolveResourceUrl?.(req));
     if (!result.ok) return result.response;
-    const res = await handler(req, ctx, result.settlement);
+    const res = await handler(req, ctx as Ctx, result.settlement);
     const out = new Response(res.body, res);
     for (const [k, v] of Object.entries(result.responseHeaders)) out.headers.set(k, v);
     out.headers.set("access-control-expose-headers", PAYMENT_RESPONSE_HEADER);
