@@ -117,14 +117,14 @@ export function Flow() {
     <section id="flow" className="border-b border-line">
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="flex max-w-3xl flex-col gap-5">
-          <span className="label">How a payment works</span>
+          <span className="label"><span className="text-accent">02</span> <span className="text-muted/60">/</span> How a payment works</span>
           <h2 className="text-[clamp(34px,4.6vw,56px)] leading-[1.06]">
             One request. <span className="text-glow">Two seconds.</span>
           </h2>
           <p className="text-lg text-muted">Leash uses x402, which gives the web&apos;s forgotten HTTP 402 status a job: asking for payment. Here is every hop of a single paid call.</p>
         </div>
 
-        <div ref={ref} className="mt-12 overflow-hidden rounded-xl border border-line bg-panel">
+        <div ref={ref} className="glass ticks mt-12">
           <div className="overflow-x-auto p-4 sm:p-6">
             <Sequence step={step} />
           </div>
@@ -153,7 +153,7 @@ export function Flow() {
         <div className="mt-16 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:items-center">
           <div className="flex flex-col gap-6">
             <div className="flex flex-col gap-3">
-              <span className="label">Three possible outcomes</span>
+              <span className="label"><span className="text-accent">02.1</span> <span className="text-muted/60">/</span> Three possible outcomes</span>
               <h3 className="text-[clamp(24px,2.6vw,32px)]">Every payment ends one of three ways.</h3>
             </div>
             <ul className="flex flex-col gap-5">

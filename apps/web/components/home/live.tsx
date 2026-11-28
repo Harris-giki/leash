@@ -41,7 +41,7 @@ export function PaymentStrip() {
               href={explorerTx(e.txHash)}
               target="_blank"
               rel="noreferrer"
-              className="flex min-w-[230px] items-center justify-between gap-4 rounded-lg border border-line bg-bg px-4 py-3 transition hover:border-accent/50"
+              className="flex min-w-[230px] items-center justify-between gap-4 rounded-md border border-line bg-panel/70 px-4 py-3 backdrop-blur-sm transition hover:border-accent/60"
             >
               <span className="flex flex-col gap-0.5">
                 <span className="flex items-center gap-1.5 font-mono text-[11px] text-ok">
@@ -49,7 +49,7 @@ export function PaymentStrip() {
                 </span>
                 <span className="font-mono text-[11px] text-muted">to {shortAddr(e.args.payee as string)}</span>
               </span>
-              <span className="num text-xl">${formatUsd(e.args.amount as bigint)}</span>
+              <span className="num font-display text-2xl font-medium">${formatUsd(e.args.amount as bigint)}</span>
             </a>
           ))}
         </Marquee>
@@ -87,18 +87,18 @@ export function Live() {
     <section id="live" className="border-b border-line">
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="flex max-w-3xl flex-col gap-5">
-          <span className="label">Proof it works</span>
+          <span className="label"><span className="text-accent">03</span> <span className="text-muted/60">/</span> Proof it works</span>
           <h2 className="text-[clamp(34px,4.6vw,56px)] leading-[1.06]">
             Running on Avalanche <span className="text-glow">right now</span>.
           </h2>
           <p className="text-lg text-muted">These numbers are read live from the LeashVault contract on Avalanche&apos;s Fuji test network. Nothing here is mocked.</p>
         </div>
 
-        <div className="mt-12 grid overflow-hidden rounded-xl border border-line bg-panel sm:grid-cols-2 lg:grid-cols-4">
+        <div className="glass ticks mt-12 grid sm:grid-cols-2 lg:grid-cols-4">
           {stats.map((x, i) => (
             <div key={x.k} className={`flex flex-col gap-3 p-6 ${i > 0 ? "border-t border-line sm:border-t-0 sm:border-l" : ""} ${i === 2 ? "sm:border-l-0 sm:border-t lg:border-t-0 lg:border-l" : ""} ${i === 3 ? "sm:border-t lg:border-t-0" : ""}`}>
               <span className="label">{x.k}</span>
-              <span className="text-5xl">{x.v}</span>
+              <span className="font-display text-6xl font-medium">{x.v}</span>
               <span className="text-sm text-muted">{x.d}</span>
             </div>
           ))}
@@ -106,8 +106,8 @@ export function Live() {
 
         <div className="mt-4 grid gap-4 md:grid-cols-3">
           {FACTS.map((f) => (
-            <div key={f.title} className="flex flex-col gap-4 rounded-xl border border-line bg-panel p-6">
-              <span className="text-lg">{f.title}</span>
+            <div key={f.title} className="glass flex flex-col gap-4 p-6">
+              <span className="font-display text-2xl font-medium uppercase">{f.title}</span>
               <ul className="flex flex-col gap-2.5">
                 {f.points.map((p) => (
                   <li key={p} className="flex items-start gap-2.5 text-sm text-muted">

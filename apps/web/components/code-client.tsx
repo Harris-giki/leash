@@ -36,7 +36,7 @@ export function CodeTabs({ tabs, title }: { tabs: CodeTab[]; title?: string }) {
   const [i, setI] = useState(0);
   const t = tabs[i];
   return (
-    <div className="my-5 overflow-hidden rounded-lg border border-line bg-[rgb(var(--code-bg))]">
+    <div className="ticks my-5 rounded-md border border-line bg-[rgb(var(--code-bg))]">
       <div className="flex items-center justify-between gap-2 border-b border-line pl-1 pr-2">
         <div className="flex items-center">
           {title && <span className="px-3 py-2 font-mono text-[11px] text-muted">{title}</span>}

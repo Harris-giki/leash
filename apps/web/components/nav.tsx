@@ -15,7 +15,7 @@ const links = [
 export function Logo({ size = 22 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">
-      <rect width="32" height="32" rx="7" fill="rgb(var(--accent))" />
+      <rect width="32" height="32" rx="6" fill="rgb(var(--accent))" />
       <path d="M10 8v12a4 4 0 0 0 4 4h8" stroke="#fff" strokeWidth="3.2" fill="none" strokeLinecap="round" />
       <circle cx="22" cy="24" r="2.6" fill="#fff" />
     </svg>
@@ -29,15 +29,16 @@ export function Nav() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-7xl items-center gap-8 px-4 sm:px-6">
-        <Link href="/" className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
-          <Logo /> Leash
+        <Link href="/" className="flex items-center gap-2.5">
+          <Logo />
+          <span className="font-wordmark text-xl uppercase tracking-[0.06em]">Leash</span>
         </Link>
         <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
             <Link
               key={l.href}
               href={l.href}
-              className={`rounded-md px-3 py-1.5 text-sm transition ${isActive(path, l.href) ? "text-ink" : "text-muted hover:text-ink"}`}
+              className={`rounded px-3 py-1.5 font-mono text-[12px] uppercase tracking-[0.12em] transition ${isActive(path, l.href) ? "text-accent" : "text-muted hover:text-ink"}`}
             >
               {l.label}
             </Link>

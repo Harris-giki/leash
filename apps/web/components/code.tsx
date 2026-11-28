@@ -14,7 +14,7 @@ const LANG_LABEL: Record<Lang, string> = {
 export async function Code({ code, lang, title }: { code: string; lang: Lang; title?: string }) {
   const html = await highlight(code, lang);
   return (
-    <div className="my-5 overflow-hidden rounded-lg border border-line bg-[rgb(var(--code-bg))]">
+    <div className="my-5 overflow-hidden rounded-md border border-line bg-[rgb(var(--code-bg))]">
       <div className="flex items-center justify-between gap-2 border-b border-line px-3 py-1.5">
         <span className="font-mono text-[11px] text-muted">{title ?? LANG_LABEL[lang]}</span>
         <div className="flex items-center gap-2">

@@ -26,8 +26,9 @@ export function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[minmax(0,1.4fr)_repeat(3,minmax(0,1fr))]">
         <div className="flex flex-col gap-4">
-          <Link href="/" className="flex items-center gap-2 text-[17px] font-medium tracking-tight">
-            <Logo /> Leash
+          <Link href="/" className="flex items-center gap-2.5">
+            <Logo />
+            <span className="font-wordmark text-xl uppercase tracking-[0.06em]">Leash</span>
           </Link>
           <p className="max-w-xs text-sm text-muted">Spending rules for AI agents. Paid per request over x402, enforced on Avalanche.</p>
         </div>

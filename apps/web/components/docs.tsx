@@ -147,7 +147,7 @@ export function DocHead({ group, title, lead }: { group: string; title: string; 
   return (
     <header className="mb-8 border-b border-line pb-8">
       <span className="label">{group}</span>
-      <h1 className="mt-3 text-4xl leading-tight">{title}</h1>
+      <h1 className="mt-3 text-5xl">{title}</h1>
       <p className="mt-3 text-lg text-muted">{lead}</p>
     </header>
   );
@@ -156,7 +156,7 @@ export function DocHead({ group, title, lead }: { group: string; title: string; 
 export function Callout({ kind = "note", title, children }: { kind?: "note" | "warn" | "tip"; title: string; children: ReactNode }) {
   const tone = kind === "warn" ? "border-warn/40 text-warn" : kind === "tip" ? "border-ok/40 text-ok" : "border-accent/40 text-accent";
   return (
-    <div className={clsx("my-6 rounded-lg border bg-panel px-4 py-3.5", tone.split(" ")[0])}>
+    <div className={clsx("my-6 rounded-md border bg-panel/70 px-4 py-3.5 backdrop-blur-sm", tone.split(" ")[0])}>
       <div className={clsx("text-sm font-medium", tone.split(" ")[1])}>{title}</div>
       <div className="mt-1 text-sm leading-6 text-ink/80 [&_p]:my-1 [&_code]:rounded [&_code]:bg-sunk [&_code]:px-1 [&_code]:font-mono [&_code]:text-[0.85em]">{children}</div>
     </div>
@@ -181,7 +181,7 @@ export function CardGrid({ cards }: { cards: { href: string; title: string; body
   return (
     <div className="my-6 grid gap-3 sm:grid-cols-2">
       {cards.map((c) => (
-        <Link key={c.href} href={c.href} className="card group flex flex-col gap-2 p-5 no-underline transition hover:border-accent/50">
+        <Link key={c.href} href={c.href} className="card ticks group flex flex-col gap-2 p-5 no-underline transition hover:border-accent/50">
           {c.label && <span className="label">{c.label}</span>}
           <span className="text-[15px] text-ink">{c.title} <span className="text-muted transition group-hover:translate-x-0.5 group-hover:text-accent">→</span></span>
           <span className="text-sm text-muted">{c.body}</span>

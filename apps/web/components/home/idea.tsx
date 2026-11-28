@@ -115,27 +115,30 @@ function VaultMap() {
 /* ------------------------------------------------------- rule explorer */
 
 function CapVisual() {
+  // 15px per dollar; the cap line sits at $5. Amount labels take 24px under each bar.
+  const PX = 15;
+  const LABEL = 24;
   const bars = [
-    { amt: "$0.01", h: 6, ok: true },
-    { amt: "$1.50", h: 30, ok: true },
-    { amt: "$4.00", h: 74, ok: true },
-    { amt: "$8.00", h: 100, ok: false },
+    { amt: 0.01, ok: true },
+    { amt: 1.5, ok: true },
+    { amt: 4, ok: true },
+    { amt: 8, ok: false },
   ];
   return (
-    <div className="relative flex h-48 items-end gap-6 border-b border-line px-2 pt-6">
-      <div className="absolute inset-x-0 border-t border-dashed border-accent" style={{ bottom: 22 + 52 }}>
-        <span className="absolute -top-5 right-0 font-mono text-[11px] text-accent">cap $5.00</span>
+    <div className="relative flex h-52 items-end gap-6 px-2 pt-6">
+      <div className="absolute inset-x-0 border-t border-dashed border-accent" style={{ bottom: LABEL + 5 * PX }}>
+        <span className="absolute -top-5 left-0 font-mono text-[11px] text-accent">cap $5.00</span>
       </div>
       {bars.map((b) => (
-        <div key={b.amt} className="flex h-full flex-1 flex-col items-center justify-end gap-2">
-          <span className={clsx("font-mono text-[11px]", b.ok ? "text-ok" : "text-bad")}>{b.ok ? "paid" : "refused"}</span>
+        <div key={b.amt} className="flex h-full flex-1 flex-col items-center justify-end">
+          <span className={clsx("mb-1.5 font-mono text-[11px]", b.ok ? "text-ok" : "text-bad")}>{b.ok ? "paid" : "refused"}</span>
           <motion.div
             initial={{ height: 0 }}
-            animate={{ height: Math.round(b.h * 1.05) }}
+            animate={{ height: Math.max(2, b.amt * PX) }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className={clsx("w-full max-w-12 rounded-t", b.ok ? "bg-accent/70" : "bg-bad/70")}
+            className={clsx("w-full max-w-12 rounded-t-sm", b.ok ? "bg-accent/40" : "bg-bad")}
           />
-          <span className="num font-mono text-xs text-muted">{b.amt}</span>
+          <span className="num flex h-6 items-end font-mono text-xs text-muted">${b.amt.toFixed(2)}</span>
         </div>
       ))}
     </div>
@@ -279,7 +282,7 @@ function RuleExplorer() {
 
   const r = RULES[active];
   return (
-    <div ref={ref} className="grid overflow-hidden rounded-xl border border-line bg-panel lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+    <div ref={ref} className="glass ticks grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div className="flex flex-col border-b border-line lg:border-b-0 lg:border-r" role="tablist" aria-label="Rules">
         {RULES.map((rule, i) => (
           <button
@@ -335,7 +338,7 @@ function RuleExplorer() {
                 ))}
               </ul>
             </div>
-            <div className="rounded-lg border border-line bg-sunk/50 p-5">{r.visual}</div>
+            <div className="rounded-md border border-line bg-bg/60 p-5">{r.visual}</div>
           </motion.div>
         </AnimatePresence>
       </div>
@@ -350,7 +353,7 @@ export function Idea() {
     <section id="idea" className="border-b border-line">
       <div className="mx-auto max-w-7xl px-4 py-24 sm:px-6">
         <div className="flex max-w-3xl flex-col gap-5">
-          <span className="label">The basic idea</span>
+          <span className="label"><span className="text-accent">01</span> <span className="text-muted/60">/</span> The basic idea</span>
           <h2 className="text-[clamp(34px,4.6vw,56px)] leading-[1.06]">
             A prompt is not a <span className="text-glow">spending limit</span>.
           </h2>
@@ -360,13 +363,13 @@ export function Idea() {
         </div>
 
         <div className="mt-14 grid items-center gap-10 lg:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]">
-          <div className="rounded-xl border border-line bg-panel p-4 sm:p-6">
+          <div className="glass ticks p-4 sm:p-6">
             <VaultMap />
           </div>
           <ul className="flex flex-col divide-y divide-line">
             {ACTORS.map((a) => (
               <li key={a.name} className="flex items-start gap-4 py-5 first:pt-0 last:pb-0">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-panel text-accent">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded border border-line bg-panel/70 text-accent">
                   <Icon d={a.icon} className="h-[18px] w-[18px]" />
                 </span>
                 <span className="flex flex-col gap-1">
@@ -379,7 +382,7 @@ export function Idea() {
         </div>
 
         <div className="mt-20 flex flex-col gap-3">
-          <span className="label">Five rules you control</span>
+          <span className="label"><span className="text-accent">01.1</span> <span className="text-muted/60">/</span> Five rules you control</span>
           <h3 className="text-[clamp(26px,3vw,36px)]">Set them once per agent. The vault enforces them on every payment.</h3>
         </div>
         <div className="mt-8">
