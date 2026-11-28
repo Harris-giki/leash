@@ -28,7 +28,7 @@ export default function Dashboard() {
     return (
       <div className="flex flex-col gap-10 py-10">
         <PageHead n="01" eyebrow="Owner console" title="Agent treasury" />
-        <div className="card ticks grid gap-px overflow-hidden bg-line md:grid-cols-3">
+        <div className="grid gap-px overflow-hidden rounded-xl border border-line bg-line md:grid-cols-3">
           {[
             ["01", "Fund", "Deposit test USDC into your vault."],
             ["02", "Set rules", "Give each agent its own limits."],
@@ -36,7 +36,7 @@ export default function Dashboard() {
           ].map(([n, t, d]) => (
             <div key={n} className="flex flex-col gap-3 bg-panel p-6">
               <span className="label text-accent">{n}</span>
-              <span className="font-display text-3xl font-medium uppercase">{t}</span>
+              <span className="text-2xl">{t}</span>
               <span className="text-sm text-muted">{d}</span>
             </div>
           ))}
