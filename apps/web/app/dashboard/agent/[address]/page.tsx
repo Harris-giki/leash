@@ -51,7 +51,7 @@ function AgentDetail({ agent, owner }: { agent: Address; owner: Address }) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex items-center gap-2">
-            <h1 className="truncate text-3xl font-semibold">{name}</h1>
+            <h1 className="truncate text-4xl font-medium uppercase">{name}</h1>
             {policy.active ? <Pill tone="ok">Active</Pill> : <Pill tone="bad">Paused</Pill>}
           </div>
           <p className="mt-1 break-all font-mono text-xs text-muted">{agent}</p>
@@ -81,7 +81,7 @@ function AgentDetail({ agent, owner }: { agent: Address; owner: Address }) {
       <TxNote state={state} />
       {!isOwner && <p className="text-sm text-warn">You are not this agent&apos;s owner. You can view it but not change it.</p>}
 
-      <div className="card grid grid-cols-2 gap-6 p-5 md:grid-cols-4">
+      <div className="card ticks grid grid-cols-2 gap-6 p-5 md:grid-cols-4">
         <Stat label="Spent today" value={usd(used)} sub={<Meter used={used} total={policy.dailyLimit} />} />
         <Stat label="Left today" value={usd(remaining ?? 0n)} sub={`of ${usd(policy.dailyLimit)}`} />
         <Stat label="Paid all time" value={usd(spent)} />
@@ -102,7 +102,7 @@ function AgentDetail({ agent, owner }: { agent: Address; owner: Address }) {
 
       <Section title="Allowed merchants">
         <div className="card flex flex-col gap-3 p-5">
-          {!policy.restrictPayees && <p className="text-sm text-warn">This agent may pay any merchant. Turn on &quot;Only pay merchants I allow&quot; above to enforce this list.</p>}
+          {!policy.restrictPayees && <p className="text-sm text-warn">List not enforced. Any merchant can be paid.</p>}
           {payees.length === 0 ? (
             <p className="text-sm text-muted">No merchants on the list.</p>
           ) : (
@@ -127,15 +127,13 @@ function AgentDetail({ agent, owner }: { agent: Address; owner: Address }) {
 
       <Section title="On-chain identity (ERC-8004)">
         <div className="card flex flex-col gap-3 p-5 text-sm">
-          <p className="text-muted">
-            The agent card below is this agent&apos;s ERC-8004 registration file. Services can read who owns the agent and what it is allowed to spend, live from LeashVault.
-          </p>
+          <p className="text-muted">Public agent card with the live policy.</p>
           <a className="break-all font-mono text-xs underline" href={agentCardUrl(agent, name)} target="_blank" rel="noreferrer">
             {agentCardUrl(agent, name)}
           </a>
           {isOwner && (
             <button className="btn-ghost self-start" disabled={Boolean(state.busy)} onClick={() => registerIdentity(run, agent, name)}>
-              Register identity in the ERC-8004 registry
+              Register identity
             </button>
           )}
           <p className="text-xs text-muted">Registry: <Addr a={config.identityRegistry} /></p>

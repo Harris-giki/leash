@@ -25,7 +25,7 @@ export function Approvals({ owner, events }: { owner: Address; events: VaultEven
 
   if (pending.length === 0) return null;
   return (
-    <Section title={`Waiting for you (${pending.length})`}>
+    <Section title={`Needs approval (${pending.length})`}>
       <div className="card divide-y divide-line border-warn/40">
         {pending.map(({ e, r }) => (
           <div key={String(e.args.requestId)} className="flex flex-wrap items-center gap-3 px-4 py-3">

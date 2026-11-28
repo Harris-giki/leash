@@ -8,8 +8,8 @@ import { leashVaultAbi, parseUsd, testUsdcAbi } from "@leash/sdk";
 import { config, isDeployed } from "@/lib/config";
 import { eventsForOwner, useVaultEvents } from "@/lib/events";
 import { TxNote, useTx } from "@/lib/tx";
-import { ConnectPrompt } from "@/components/wallet";
-import { Addr, Meter, Pill, Section, Stat, usd } from "@/components/ui";
+import { ConnectPrompt, WalletButton } from "@/components/wallet";
+import { Addr, Meter, Pill, Section, Stat, usd, PageHead } from "@/components/ui";
 import { NewAgent } from "@/components/new-agent";
 import { Activity } from "@/components/activity";
 import { Approvals } from "@/components/approvals";
@@ -20,20 +20,33 @@ export default function Dashboard() {
   if (!isDeployed) {
     return (
       <div className="py-10">
-        <ConnectPrompt title="Leash is not deployed yet" body="Set the vault address in lib/deployment.json after deploying the contracts." />
+        <ConnectPrompt title="Not deployed" body="Set the vault address in lib/deployment.json." />
       </div>
     );
   }
   if (!isConnected || !address || chainId !== config.chain.id) {
     return (
-      <div className="flex flex-col gap-6 py-10">
-        <ConnectPrompt
-          title="Your agents' treasury"
-          body="Connect the wallet that owns your agents. You fund one vault, give each agent its own limits, and approve anything big yourself. Agents never hold your money."
-        />
-        <p className="text-sm text-muted">
-          No wallet? Open the <Link className="underline" href="/playground">playground</Link> and run the public demo agent instead.
-        </p>
+      <div className="flex flex-col gap-10 py-10">
+        <PageHead n="01" eyebrow="Owner console" title="Agent treasury" />
+        <div className="card ticks grid gap-px overflow-hidden bg-line md:grid-cols-3">
+          {[
+            ["01", "Fund", "Deposit test USDC into your vault."],
+            ["02", "Set rules", "Give each agent its own limits."],
+            ["03", "Approve", "Sign off on anything big."],
+          ].map(([n, t, d]) => (
+            <div key={n} className="flex flex-col gap-3 bg-panel p-6">
+              <span className="label text-accent">{n}</span>
+              <span className="font-display text-3xl font-medium uppercase">{t}</span>
+              <span className="text-sm text-muted">{d}</span>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-4">
+          <WalletButton />
+          <span className="text-sm text-muted">
+            No wallet? Try the <Link className="underline underline-offset-4" href="/playground">playground</Link>.
+          </span>
+        </div>
       </div>
     );
   }
@@ -60,17 +73,14 @@ function OwnerConsole({ owner }: { owner: Address }) {
   return (
     <div className="flex flex-col gap-10 py-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="label">Owner</p>
-          <h1 className="text-3xl font-semibold">Agent treasury</h1>
-        </div>
+        <PageHead n="01" eyebrow="Owner console" title="Agent treasury" />
         <KillSwitch paused={Boolean(paused)} />
       </header>
 
-      <div className="card grid grid-cols-2 gap-6 p-5 md:grid-cols-4">
-        <Stat label="In vault" value={usd(vaultBal as bigint)} sub={`${config.tokenSymbol}, spendable by your agents`} />
+      <div className="card ticks grid grid-cols-2 gap-6 p-5 md:grid-cols-4">
+        <Stat label="In vault" value={usd(vaultBal as bigint)} sub={config.tokenSymbol} />
         <Stat label="In your wallet" value={usd(walletBal as bigint)} sub={config.tokenSymbol} />
-        <Stat label="Agents" value={agentList.length} sub={paused ? "All paused" : "Under your rules"} />
+        <Stat label="Agents" value={agentList.length} sub={paused ? "All paused" : "Active"} />
         <Stat label="Paid by agents" value={usd(spentAll)} sub="All time" />
       </div>
 
@@ -81,7 +91,7 @@ function OwnerConsole({ owner }: { owner: Address }) {
       <Section title="Agents" action={<NewAgent existing={agentList} />}>
         {agentList.length === 0 ? (
           <div className="card p-6 text-muted">
-            No agents yet. Create one: Leash gives it a key that can spend from this vault only inside the limits you set.
+            No agents yet.
           </div>
         ) : (
           <div className="grid gap-3 md:grid-cols-2">
@@ -178,7 +188,7 @@ function Treasury({ owner, walletBal, vaultBal, allowance }: { owner: Address; w
         </div>
         <TxNote state={state} />
         <p className="text-xs text-muted">
-          Funds stay in the LeashVault contract (<Addr a={config.vault} />) until an agent pays a merchant inside its rules. You can withdraw any time. The contract has no admin key.
+          Held in <Addr a={config.vault} />. Withdraw any time.
         </p>
       </div>
     </Section>

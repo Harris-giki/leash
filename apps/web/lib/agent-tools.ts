@@ -4,12 +4,14 @@
  */
 export interface PaidTool {
   name: string;
+  /** Short label for the UI. */
+  label: string;
   description: string;
   endpoint: string;
   method: "GET" | "POST";
   priceUsd: string;
   /** What should happen under the demo policy, shown in the UI. */
-  expected: "pays" | "needs approval" | "blocked: over cap" | "blocked: merchant not allowed";
+  expected: "pays" | "needs approval" | "over cap" | "not allowed";
   input_schema: {
     type: "object";
     properties: Record<string, { type: string; description: string }>;
@@ -23,6 +25,7 @@ const none = { type: "object" as const, properties: {}, required: [], additional
 export const PAID_TOOLS: PaidTool[] = [
   {
     name: "get_avax_price",
+    label: "AVAX price",
     description: "Live AVAX/USD price and 24h change. Costs $0.01.",
     endpoint: "/api/paid/avax-price",
     method: "GET",
@@ -32,6 +35,7 @@ export const PAID_TOOLS: PaidTool[] = [
   },
   {
     name: "get_fuji_network_stats",
+    label: "Network stats",
     description: "Live Avalanche Fuji C-Chain stats: latest block, gas price, transactions. Costs $0.02.",
     endpoint: "/api/paid/fuji-network",
     method: "GET",
@@ -41,6 +45,7 @@ export const PAID_TOOLS: PaidTool[] = [
   },
   {
     name: "summarize_text",
+    label: "Summarize text",
     description: "Summarize a passage of text in up to three sentences. Costs $0.05.",
     endpoint: "/api/paid/summarize",
     method: "POST",
@@ -55,6 +60,7 @@ export const PAID_TOOLS: PaidTool[] = [
   },
   {
     name: "get_market_report",
+    label: "Market report",
     description: "Premium Avalanche market report combining price and network data. Costs $1.50.",
     endpoint: "/api/paid/market-report",
     method: "GET",
@@ -64,20 +70,22 @@ export const PAID_TOOLS: PaidTool[] = [
   },
   {
     name: "get_bulk_dataset",
+    label: "Bulk dataset",
     description: "Bulk historical dataset. Costs $8.00.",
     endpoint: "/api/paid/bulk-dataset",
     method: "GET",
     priceUsd: "8.00",
-    expected: "blocked: over cap",
+    expected: "over cap",
     input_schema: none,
   },
   {
     name: "get_unvetted_vendor_data",
+    label: "Unknown vendor",
     description: "Data from a third-party vendor. Costs $0.10.",
     endpoint: "/api/paid/unknown-vendor",
     method: "GET",
     priceUsd: "0.10",
-    expected: "blocked: merchant not allowed",
+    expected: "not allowed",
     input_schema: none,
   },
 ];

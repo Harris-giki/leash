@@ -2,37 +2,61 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Leash: an operator's console. Cool paper in light, deep slate in dark, one signal red. */
+/*
+ * Leash: a control-room interface. Blueprint grid, condensed display type,
+ * mono instrument labels and one signal orange. Light and dark share every token.
+ */
 :root {
-  --bg: 245 246 248;
+  --bg: 246 246 247;
   --panel: 255 255 255;
-  --sunk: 237 239 243;
-  --ink: 16 20 32;
-  --muted: 88 96 114;
-  --line: 222 226 234;
-  --accent: 214 48 49;
+  --sunk: 236 236 239;
+  --ink: 12 12 14;
+  --muted: 98 98 108;
+  --line: 218 218 224;
+  --accent: 236 82 18;
   --accent-ink: 255 255 255;
-  --ok: 21 128 61;
-  --warn: 180 108 0;
-  --bad: 200 30 30;
+  --ok: 22 135 72;
+  --warn: 176 110 0;
+  --bad: 205 38 38;
+  --grid: 12 12 14;
+  --grid-alpha: 0.055;
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --bg: 10 12 18;
-    --panel: 17 20 29;
-    --sunk: 23 27 38;
-    --ink: 232 235 242;
-    --muted: 150 158 176;
-    --line: 39 44 58;
-    --accent: 240 84 84;
-    --accent-ink: 255 255 255;
-    --ok: 74 200 120;
-    --warn: 236 170 60;
-    --bad: 248 100 100;
+  :root:not([data-theme="light"]) {
+    --bg: 8 8 10;
+    --panel: 15 15 18;
+    --sunk: 22 22 26;
+    --ink: 236 236 232;
+    --muted: 142 142 150;
+    --line: 40 40 46;
+    --accent: 255 98 36;
+    --accent-ink: 10 10 10;
+    --ok: 80 205 125;
+    --warn: 240 175 70;
+    --bad: 250 105 105;
+    --grid: 255 255 255;
+    --grid-alpha: 0.045;
     color-scheme: dark;
   }
+}
+
+:root[data-theme="dark"] {
+  --bg: 8 8 10;
+  --panel: 15 15 18;
+  --sunk: 22 22 26;
+  --ink: 236 236 232;
+  --muted: 142 142 150;
+  --line: 40 40 46;
+  --accent: 255 98 36;
+  --accent-ink: 10 10 10;
+  --ok: 80 205 125;
+  --warn: 240 175 70;
+  --bad: 250 105 105;
+  --grid: 255 255 255;
+  --grid-alpha: 0.045;
+  color-scheme: dark;
 }
 
 html,
@@ -51,7 +75,12 @@ h2,
 h3 {
   font-family: var(--font-display), system-ui, sans-serif;
   text-wrap: balance;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.85);
+  color: rgb(var(--accent-ink));
 }
 
 .num {
@@ -64,36 +93,131 @@ h3 {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  * {
-    animation: none !important;
-    transition: none !important;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
   }
+}
+
+/* Blueprint grid used behind sections and the whole app shell. */
+.bg-grid {
+  background-image:
+    linear-gradient(rgb(var(--grid) / var(--grid-alpha)) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--grid) / var(--grid-alpha)) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+.bg-dots {
+  background-image: radial-gradient(rgb(var(--grid) / calc(var(--grid-alpha) * 2.2)) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.mask-fade {
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+.mask-fade-b {
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
 
 .label {
   font-family: var(--font-mono), ui-monospace, monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: rgb(var(--muted));
 }
 
 .field {
-  @apply w-full rounded-lg border border-line bg-panel px-3 py-2 text-sm text-ink placeholder:text-muted/70;
+  @apply w-full rounded-md border border-line bg-panel px-3 py-2 text-sm text-ink placeholder:text-muted/70 focus:border-accent/60 focus:outline-none;
 }
 
 .btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-lg px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
 }
 .btn-primary {
   @apply btn bg-accent text-accent-ink hover:brightness-110;
 }
 .btn-ghost {
-  @apply btn border border-line bg-panel text-ink hover:bg-sunk;
+  @apply btn border border-line bg-panel text-ink hover:border-ink/30 hover:bg-sunk;
 }
 .btn-danger {
   @apply btn border border-bad/40 bg-bad/10 text-bad hover:bg-bad/15;
 }
+.btn-mono {
+  @apply btn border border-ink/20 bg-transparent font-mono text-xs uppercase tracking-[0.14em] text-ink hover:border-accent hover:text-accent;
+}
 .card {
-  @apply rounded-xl border border-line bg-panel;
+  @apply rounded-lg border border-line bg-panel;
+}
+
+/* Corner ticks for instrument-style panels. */
+.ticks {
+  position: relative;
+}
+.ticks::before,
+.ticks::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: rgb(var(--accent));
+  pointer-events: none;
+}
+.ticks::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+.ticks::after {
+  bottom: -1px;
+  right: -1px;
+  border-bottom: 1px solid;
+  border-right: 1px solid;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.pause-on-hover:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+@keyframes border-spin {
+  to {
+    --angle: 360deg;
+  }
+}
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.moving-border {
+  background:
+    linear-gradient(rgb(var(--accent)), rgb(var(--accent))) padding-box,
+    conic-gradient(from var(--angle), transparent 60%, rgb(var(--ink)) 80%, transparent 95%) border-box;
+  border: 1.5px solid transparent;
+  animation: border-spin 3.5s linear infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret::after {
+  content: "▍";
+  margin-left: 2px;
+  color: rgb(var(--accent));
+  animation: blink 1s steps(1) infinite;
 }

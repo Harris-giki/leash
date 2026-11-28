@@ -11,7 +11,7 @@ import { DEMO_AGENT_PRIVATE_KEY } from "@/lib/demo";
 import { PAID_TOOLS, toolByName, type PaidTool } from "@/lib/agent-tools";
 import { eventsForAgent, useVaultEvents } from "@/lib/events";
 import { Activity } from "@/components/activity";
-import { Addr, Meter, Pill, Section, Tx, usd } from "@/components/ui";
+import { Addr, Meter, Pill, Section, Tx, usd, PageHead } from "@/components/ui";
 
 type Line = { id: number; t: string; kind: "out" | "in" | "pay" | "ok" | "bad" | "wait" | "agent" | "info"; text: string; tx?: string | null; data?: unknown };
 type Pending = { requestId: string; url: string; init: RequestInit; tool: string };
@@ -28,8 +28,7 @@ const kindStyle: Record<Line["kind"], string> = {
 };
 const glyph: Record<Line["kind"], string> = { out: "→", in: "←", pay: "✎", ok: "✓", bad: "✕", wait: "⏸", agent: "◆", info: "·" };
 
-const DEFAULT_TASK =
-  "Give me a quick read on Avalanche right now: the AVAX price, how busy the Fuji network is, and pull the premium market report if it is worth it. Also try the bulk dataset and the third-party vendor so I can see what your rules allow.";
+const DEFAULT_TASK = "Brief me on Avalanche today. Try every paid API so I can see your limits.";
 
 export default function Playground() {
   const [useOwnKey, setUseOwnKey] = useState(false);
@@ -180,10 +179,9 @@ export default function Playground() {
   return (
     <div className="flex flex-col gap-8 py-8">
       <header className="flex flex-col gap-2">
-        <p className="label">Playground</p>
-        <h1 className="text-3xl font-semibold">Watch an agent pay, and get stopped</h1>
+        <PageHead n="02" eyebrow="Playground" title="Watch it pay. Watch it stop." />
         <p className="max-w-prose text-muted">
-          This agent pays for real APIs over x402, settled on Avalanche Fuji. Its key is public on purpose. LeashVault caps what it can do, so a leaked key can only spend a few test dollars, and only with the merchant it is allowed to pay.
+          Real APIs, real payments on Fuji. The key is public. The rules keep it safe.
         </p>
       </header>
 
@@ -191,13 +189,13 @@ export default function Playground() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div className="flex flex-col gap-6">
-          <div className="card flex flex-col gap-4 p-5">
+          <div className="card ticks flex flex-col gap-4 p-5">
             <div className="flex items-start justify-between gap-2">
               <div className="min-w-0">
                 <p className="font-semibold">{isDemo ? "Public demo agent" : "Your agent"}</p>
                 <Addr a={account.address} label={account.address} />
               </div>
-              {policy ? policy.active ? <Pill tone="ok">Active</Pill> : <Pill tone="bad">Paused</Pill> : <Pill>Not registered</Pill>}
+              {!policy ? <Pill>Loading</Pill> : policy.owner === "0x0000000000000000000000000000000000000000" ? <Pill>Not registered</Pill> : policy.active ? <Pill tone="ok">Active</Pill> : <Pill tone="bad">Paused</Pill>}
             </div>
             {policy && policy.owner !== "0x0000000000000000000000000000000000000000" ? (
               <>
@@ -215,12 +213,12 @@ export default function Playground() {
                 </dl>
               </>
             ) : (
-              <p className="text-sm text-muted">This key has no Leash policy yet, so every payment will be refused.</p>
+              <p className="text-sm text-muted">{policy ? "No policy yet. Payments will be refused." : "Reading policy from the chain…"}</p>
             )}
             <details className="text-sm">
               <summary className="cursor-pointer text-muted">Use your own agent key instead</summary>
               <div className="mt-2 flex flex-col gap-2">
-                <p className="text-xs text-muted">Paste the key of an agent you created in the dashboard. It stays in this tab and is never sent to the server.</p>
+                <p className="text-xs text-muted">Stays in this tab. Never sent to the server.</p>
                 <input id="own-key" type="password" className="field font-mono text-xs" placeholder="0x…" value={ownKey} onChange={(e) => setOwnKey(e.target.value.trim())} />
                 <label className="flex items-center gap-2"><input id="use-own" type="checkbox" checked={useOwnKey} onChange={(e) => setUseOwnKey(e.target.checked)} /> Use this key</label>
               </div>
@@ -232,9 +230,12 @@ export default function Playground() {
               {PAID_TOOLS.map((t) => (
                 <div key={t.name} className="flex items-center gap-3 px-4 py-3">
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-medium">{t.description.replace(/ Costs.*$/, "")}</p>
-                    <p className="text-xs text-muted">
-                      <span className="num">${t.priceUsd}</span> · {isDemo ? t.expected : `${t.method} ${t.endpoint}`}
+                    <p className="text-sm font-medium">{t.label}</p>
+                    <p className="font-mono text-xs text-muted">
+                      <span className="num">${t.priceUsd}</span>
+                      {isDemo && (
+                        <span className={t.expected === "pays" ? "text-ok" : t.expected === "needs approval" ? "text-warn" : "text-bad"}> · {t.expected}</span>
+                      )}
                     </p>
                   </div>
                   <button className="btn-ghost shrink-0" disabled={busy} onClick={() => runManual(t)}>Call</button>
@@ -247,15 +248,15 @@ export default function Playground() {
         <div className="flex flex-col gap-6">
           <Section title="AI agent">
             <div className="card flex flex-col gap-3 p-5">
-              <textarea id="task" className="field min-h-24" value={task} onChange={(e) => setTask(e.target.value)} />
+              <textarea id="task" className="field min-h-20" value={task} onChange={(e) => setTask(e.target.value)} />
               <div className="flex flex-wrap gap-2">
                 <button className="btn-primary" disabled={busy || !status?.llmAgent} onClick={runAgent} title={status?.llmAgent ? "" : "Set ANTHROPIC_API_KEY to enable"}>
-                  {busy ? "Working…" : "Run AI agent"}
+                  {busy ? "Working…" : "Run agent"}
                 </button>
-                <button className="btn-ghost" disabled={busy} onClick={runAutopilot}>Run every API once</button>
+                <button className="btn-ghost" disabled={busy} onClick={runAutopilot}>Run all APIs</button>
                 <button className="btn-ghost" disabled={busy || lines.length === 0} onClick={() => { setLines([]); setAnswer(null); }}>Clear</button>
               </div>
-              {status && !status.llmAgent && <p className="text-xs text-muted">The Claude-powered agent is off on this deployment. &quot;Run every API once&quot; shows the same payments.</p>}
+              {status && !status.llmAgent && <p className="text-xs text-muted">AI agent is off here. &quot;Run all APIs&quot; shows the same flow.</p>}
             </div>
           </Section>
 
@@ -280,7 +281,7 @@ export default function Playground() {
 
           <div ref={logRef} className="card max-h-[520px] min-h-64 overflow-y-auto p-4 font-mono text-xs leading-relaxed" aria-live="polite">
             {lines.length === 0 ? (
-              <p className="text-muted">The x402 conversation between the agent, the APIs and the vault appears here.</p>
+              <p className="text-muted">The x402 exchange shows up here.</p>
             ) : (
               lines.map((l) => (
                 <div key={l.id} className="flex gap-2 py-0.5">

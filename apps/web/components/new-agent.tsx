@@ -93,7 +93,7 @@ export function NewAgent({ existing }: { existing: Address[] }) {
               <div className="flex flex-col gap-2 rounded-lg border border-warn/40 bg-warn/10 p-3">
                 <p className="text-sm font-medium">Agent signing key. Shown once.</p>
                 <p className="text-xs text-muted">
-                  Give this to your agent (for example as LEASH_AGENT_KEY). It holds no money and can only spend inside the rules you just set. You can pause or remove it any time.
+                  Give it to your agent as LEASH_AGENT_KEY. It holds no money.
                 </p>
                 <code className="break-all rounded bg-panel p-2 font-mono text-xs">{created.key}</code>
                 <button
@@ -156,7 +156,7 @@ export function NewAgent({ existing }: { existing: Address[] }) {
               ) : (
                 <input id="agent-address" className="field font-mono" placeholder="0x…" value={external} onChange={(e) => setExternal(e.target.value.trim())} />
               )}
-              <p className="text-xs text-muted">Keys are generated in your browser and never sent anywhere.</p>
+              <p className="text-xs text-muted">Generated in your browser. Never sent anywhere.</p>
             </div>
 
             <div className="grid grid-cols-3 gap-3">
@@ -173,7 +173,7 @@ export function NewAgent({ existing }: { existing: Address[] }) {
                 <input id="threshold" className="field num" inputMode="decimal" placeholder="off" value={threshold} onChange={(e) => setThreshold(e.target.value)} />
               </label>
             </div>
-            <p className="-mt-2 text-xs text-muted">Payments at or above the approval amount wait for you in this dashboard. Leave it empty to turn approvals off.</p>
+            <p className="-mt-2 text-xs text-muted">Leave &quot;Approve from&quot; empty to turn approvals off.</p>
 
             <div className="flex flex-col gap-2">
               <label className="flex items-center gap-2 text-sm">
@@ -189,13 +189,13 @@ export function NewAgent({ existing }: { existing: Address[] }) {
                   placeholder="One merchant address per line"
                 />
               )}
-              {restrict && <p className="text-xs text-muted">The Leash demo APIs are paid to {config.merchant.slice(0, 10)}…, already filled in.</p>}
+              {restrict && <p className="text-xs text-muted">Prefilled with the demo merchant.</p>}
             </div>
 
             <label className="flex items-start gap-2 text-sm">
               <input id="identity" type="checkbox" className="mt-1" checked={identity} onChange={(e) => setIdentity(e.target.checked)} />
               <span>
-                Also register an on-chain identity (ERC-8004) so services can discover this agent and read its policy. One extra transaction.
+                Register an ERC-8004 identity (one extra transaction)
               </span>
             </label>
 

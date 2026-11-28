@@ -53,7 +53,7 @@ function describe(e: VaultEvent): { tone: "ok" | "warn" | "bad" | "muted" | "acc
 
 export function Activity({ events, limit = 30 }: { events: VaultEvent[]; limit?: number }) {
   const rows = [...events].sort((x, y) => Number(y.blockNumber - x.blockNumber) || y.logIndex - x.logIndex).slice(0, limit);
-  if (rows.length === 0) return <div className="card p-6 text-sm text-muted">Nothing yet. Deposits, payments and rule changes show up here, read straight from the chain.</div>;
+  if (rows.length === 0) return <div className="card p-6 text-sm text-muted">Nothing yet.</div>;
   return (
     <div className="card divide-y divide-line">
       {rows.map((e) => {

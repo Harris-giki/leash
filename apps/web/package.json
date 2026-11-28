@@ -12,6 +12,8 @@
     "@anthropic-ai/sdk": "^1.14.0",
     "@leash/sdk": "workspace:*",
     "@tanstack/react-query": "5.62.16",
+    "clsx": "2.1.1",
+    "motion": "11.15.0",
     "next": "15.5.29",
     "react": "19.1.1",
     "react-dom": "19.1.1",
