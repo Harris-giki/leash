@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Leash: The Complete Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  @page { size: A4; margin: 0; }
+  :root {
+    --ink: #0c0c0e; --muted: #5d5d68; --line: #dcdce2; --soft: #f3f3f5; --accent: #ec5212; --accent-soft: #fdeee7;
+    --ok: #167f45; --warn: #a86800; --bad: #c42626; --dark: #0b0b0d;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { font-family: "IBM Plex Sans", system-ui, sans-serif; color: var(--ink); font-size: 10pt; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 210mm; height: 297mm; padding: 17mm 19mm 20mm; position: relative; page-break-after: always; break-after: page; overflow: hidden; }
+  .page:last-child { page-break-after: auto; break-after: auto; }
+  .folio { position: absolute; bottom: 10mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-family: "IBM Plex Mono", monospace; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); border-top: 1px solid var(--line); padding-top: 3mm; }
+  .folio b { color: var(--accent); font-weight: 500; }
+
+  h1, h2, h3 { font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 500; letter-spacing: -0.01em; margin: 0; }
+  h2 { font-size: 26pt; line-height: 1; text-transform: uppercase; margin: 1.5mm 0 4.5mm; }
+  h3 { font-size: 13pt; margin: 4.5mm 0 1.5mm; }
+  p { margin: 0 0 3mm; }
+  .label { font-family: "IBM Plex Mono", monospace; font-size: 7.6pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow { font-family: "IBM Plex Mono", monospace; font-size: 8pt; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .eyebrow b { color: var(--accent); font-weight: 500; }
+  .lead { font-size: 11.5pt; color: var(--muted); max-width: 150mm; margin-bottom: 4.5mm; }
+  .hl { background: var(--accent); color: #fff; padding: 0 .12em; }
+  code, .mono { font-family: "IBM Plex Mono", monospace; font-size: 9pt; }
+  code { background: var(--soft); padding: .5px 4px; border-radius: 3px; }
+  ul { margin: 0 0 3mm; padding-left: 5mm; }
+  li { margin-bottom: .8mm; }
+  .muted { color: var(--muted); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4mm; }
+  .card { border: 1px solid var(--line); border-radius: 6px; padding: 3.5mm 4.5mm; background: #fff; }
+  .card h4 { margin: 0 0 1.5mm; font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 600; font-size: 11.5pt; }
+  .card p { font-size: 9.6pt; color: var(--muted); margin: 0; }
+  .num { font-family: "IBM Plex Mono", monospace; color: var(--accent); font-size: 8pt; letter-spacing: .1em; }
+  .analogy { border-left: 2.5px solid var(--accent); background: var(--accent-soft); padding: 2.5mm 4mm; margin: 2mm 0 3mm; font-size: 10pt; border-radius: 0 4px 4px 0; }
+  .analogy .label { color: var(--accent); display: block; margin-bottom: 1mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 1.5mm 0 3mm; }
+  th { text-align: left; font-family: "IBM Plex Mono", monospace; font-size: 7.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 500; border-bottom: 1px solid var(--ink); padding: 2mm 2mm 2mm 0; }
+  td { border-bottom: 1px solid var(--line); padding: 1.7mm 2mm 1.7mm 0; vertical-align: top; }
+  td:first-child { font-weight: 500; white-space: nowrap; }
+  .shot { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+  .shot-cap { font-family: "IBM Plex Mono", monospace; font-size: 7.2pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 1.5mm 0 3.5mm; }
+  .pill { display: inline-block; font-family: "IBM Plex Mono", monospace; font-size: 7.5pt; padding: .3mm 2mm; border-radius: 99px; border: 1px solid; }
+  .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--bad); }
+  pre { font-family: "IBM Plex Mono", monospace; font-size: 8.6pt; background: var(--dark); color: #e8e8e4; border-radius: 6px; padding: 4mm 5mm; margin: 2mm 0 4mm; white-space: pre-wrap; line-height: 1.6; }
+  pre .c { color: #8b8b94; } pre .a { color: #ff7a45; }
+  .steps { counter-reset: s; list-style: none; padding: 0; }
+  .steps li { counter-increment: s; position: relative; padding-left: 10mm; margin-bottom: 2mm; }
+  .steps li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: .5mm; font-family: "IBM Plex Mono", monospace; font-size: 8pt; color: var(--accent); }
+  svg text { font-family: "IBM Plex Sans", sans-serif; }
+
+  /* Cover */
+  .cover { background: var(--dark); color: #ecece8; padding: 22mm 20mm; display: flex; flex-direction: column; }
+  .cover .grid-bg { position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px); background-size: 12mm 12mm; }
+  .cover .glow { position: absolute; left: -60mm; top: -50mm; width: 220mm; height: 140mm; background: radial-gradient(closest-side, rgba(255,98,36,.28), transparent); transform: rotate(-20deg); }
+  .cover > * { position: relative; }
+  .flap { display: flex; gap: 2.4mm; margin: 26mm 0 12mm; }
+  .flap span { font-family: "Anton", sans-serif; font-size: 78pt; line-height: 1; width: 30mm; text-align: center; background: #ecece8; color: var(--dark); border-radius: 2.2mm; padding: 2mm 0 1mm; position: relative; }
+  .flap span::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(11,11,13,.55); }
+  .cover h1 { font-size: 34pt; line-height: 1.02; text-transform: uppercase; }
+  .cover h1 em { font-style: normal; color: #8e8e96; }
+  .cover .meta { margin-top: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4mm 8mm; border-top: 1px solid rgba(255,255,255,.14); padding-top: 6mm; }
+  .cover .meta div { font-family: "IBM Plex Mono", monospace; font-size: 8.4pt; color: #c8c8c4; }
+  .cover .meta span { display: block; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: #8e8e96; margin-bottom: 1mm; }
+  .cover .logo { display: flex; align-items: center; gap: 3mm; font-family: "Anton", sans-serif; font-size: 15pt; letter-spacing: .06em; }
+  .cover .logo i { width: 8mm; height: 8mm; background: var(--accent); border-radius: 1.6mm; display: inline-block; }
+
+  .toc { list-style: none; padding: 0; margin: 4mm 0 0; }
+  .toc li { display: flex; align-items: baseline; gap: 4mm; padding: 3.2mm 0; border-bottom: 1px solid var(--line); font-size: 12pt; }
+  .toc li .num { width: 10mm; }
+  .toc li .t { flex: 1; font-family: "IBM Plex Sans Condensed", sans-serif; font-weight: 500; font-size: 14pt; }
+  .toc li .d { color: var(--muted); font-size: 9.4pt; }
+
+  .big { font-family: "IBM Plex Sans Condensed", sans-serif; font-size: 22pt; line-height: 1.08; font-weight: 500; text-transform: uppercase; }
+  .stat { font-family: "IBM Plex Sans Condensed", sans-serif; font-size: 26pt; font-weight: 500; line-height: 1; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="page cover">
+  <div class="grid-bg"></div><div class="glow"></div>
+  <div class="logo"><i></i> LEASH</div>
+  <div class="flap"><span>L</span><span>E</span><span>A</span><span>S</span><span>H</span></div>
+  <h1>Give your AI agent a budget,<br><em>not your card.</em></h1>
+  <p style="margin-top:6mm;color:#a6a6ae;font-size:12pt;max-width:140mm">The complete guide: what Leash is, the blockchain ideas behind it, how every part works, and how to use it today.</p>
+  <div class="meta">
+    <div><span>Live app</span>leash-pi.vercel.app</div>
+    <div><span>Network</span>Avalanche Fuji testnet (chain 43113)</div>
+    <div><span>Event</span>Team1 Pakistan Basecamp Hackathon, GIKI</div>
+    <div><span>Tracks</span>AI &amp; Blockchain · Tooling · DeFi</div>
+  </div>
+</section>
+
+<!-- ============ CONTENTS ============ -->
+<section class="page">
+  <p class="eyebrow"><b>00</b> / Contents</p>
+  <h2>What's inside</h2>
+  <ul class="toc">
+    <li><span class="num">01</span><span class="t">Leash in one page</span><span class="d">The short version</span></li>
+    <li><span class="num">02</span><span class="t">Blockchain for a CS student</span><span class="d">Every concept you need, in CS terms</span></li>
+    <li><span class="num">03</span><span class="t">The problem</span><span class="d">Why AI agents can't safely spend money today</span></li>
+    <li><span class="num">04</span><span class="t">How Leash works</span><span class="d">The rules, the payment flow, the approval flow</span></li>
+    <li><span class="num">05</span><span class="t">Under the hood</span><span class="d">Contract, SDK, facilitator, web app</span></li>
+    <li><span class="num">06</span><span class="t">Tour of the website</span><span class="d">What each page shows and proves</span></li>
+    <li><span class="num">07</span><span class="t">Use it today</span><span class="d">As a visitor, an owner, a developer, a seller</span></li>
+    <li><span class="num">08</span><span class="t">What we achieved</span><span class="d">Status, limits and what comes next</span></li>
+    <li><span class="num">09</span><span class="t">Glossary</span><span class="d">Every term in one place</span></li>
+  </ul>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>00</b></span></div>
+</section>
+
+<!-- ============ 01 ONE PAGE ============ -->
+<section class="page">
+  <p class="eyebrow"><b>01</b> / Leash in one page</p>
+  <h2>The short version</h2>
+  <p class="lead">AI agents can now buy things on their own: data, API calls, compute. Leash lets them pay, but only inside limits you set, and those limits are enforced by code that nobody (not even the agent) can argue with.</p>
+
+  <div class="grid2" style="margin-bottom:6mm">
+    <div class="card"><h4>The problem</h4><p>To pay, an agent needs money. Give it your card and one bug or leaked key can drain it. Approve every payment yourself and it stops being autonomous. A prompt that says "don't spend more than $10" is not a real limit.</p></div>
+    <div class="card"><h4>The solution</h4><p>You put stablecoins (digital dollars) in a vault on the blockchain. Each agent gets rules: a cap per payment, a daily budget, a list of allowed sellers, and an amount above which you must approve. The vault checks every payment against those rules.</p></div>
+  </div>
+
+  <h3>How a payment happens</h3>
+  <ol class="steps">
+    <li>The agent asks a website for something, like a stock price.</li>
+    <li>The website replies <b>402 Payment Required</b> with the price. (402 is a real HTTP status code; the <b>x402</b> standard gives it meaning.)</li>
+    <li>The agent signs a small "please pay" message with its key. The key holds no money.</li>
+    <li>The vault checks the rules. If they pass, it pays the seller in about two seconds. If not, it refuses.</li>
+    <li>The website sends the data back, with a receipt anyone can verify.</li>
+  </ol>
+
+  <h3>What exists right now</h3>
+  <div class="grid3">
+    <div class="card"><p class="label">Contract</p><p style="color:var(--ink)">Deployed and verified on Avalanche's test network.</p></div>
+    <div class="card"><p class="label">Website</p><p style="color:var(--ink)">Live, with a dashboard, a playground and docs.</p></div>
+    <div class="card"><p class="label">SDK</p><p style="color:var(--ink)">A TypeScript library for agents and sellers.</p></div>
+  </div>
+  <p class="muted" style="margin-top:5mm">Try it in 30 seconds: open <b>leash-pi.vercel.app/playground</b> and press <b>Run all APIs</b>. No wallet needed.</p>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>01</b></span></div>
+</section>
+
+<!-- ============ 02 BLOCKCHAIN (1) ============ -->
+<section class="page">
+  <p class="eyebrow"><b>02</b> / Blockchain for a CS student</p>
+  <h2>The ideas you need</h2>
+  <p class="lead">You already know databases, hashing, public-key crypto and classes. A blockchain is built from exactly those parts.</p>
+
+  <h3>1. A blockchain is a shared, append-only database</h3>
+  <p>Thousands of computers (<b>nodes</b>) each keep a full copy of the same database. New data is added in batches called <b>blocks</b>. Each block stores the hash of the block before it, so the blocks form a chain. Changing an old record would change its hash and break every block after it, so in practice history can't be rewritten.</p>
+  <svg viewBox="0 0 600 92" width="100%" style="margin:2mm 0 3mm">
+    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0c0c0e"/></marker></defs>
+    <g font-size="10.5">
+      <rect x="4" y="14" width="150" height="64" rx="6" fill="#fff" stroke="#dcdce2"/><text x="16" y="34" font-weight="600">Block 101</text><text x="16" y="52" fill="#5d5d68" font-size="9.5">prev: 0x8f2a…</text><text x="16" y="68" fill="#5d5d68" font-size="9.5">txs: 14 payments</text>
+      <rect x="224" y="14" width="150" height="64" rx="6" fill="#fff" stroke="#dcdce2"/><text x="236" y="34" font-weight="600">Block 102</text><text x="236" y="52" fill="#5d5d68" font-size="9.5">prev: hash(101)</text><text x="236" y="68" fill="#5d5d68" font-size="9.5">txs: 9 payments</text>
+      <rect x="444" y="14" width="150" height="64" rx="6" fill="#fdeee7" stroke="#ec5212"/><text x="456" y="34" font-weight="600">Block 103</text><text x="456" y="52" fill="#5d5d68" font-size="9.5">prev: hash(102)</text><text x="456" y="68" fill="#5d5d68" font-size="9.5">txs: your payment</text>
+      <line x1="154" y1="46" x2="220" y2="46" stroke="#0c0c0e" marker-end="url(#ar)"/><line x1="374" y1="46" x2="440" y2="46" stroke="#0c0c0e" marker-end="url(#ar)"/>
+    </g>
+  </svg>
+  <div class="analogy"><span class="label">CS analogy</span>A replicated linked list whose nodes are hash-linked, kept consistent by a consensus algorithm (think Raft or Paxos, but designed to work even when some participants lie).</div>
+
+  <h3>2. Accounts are key pairs</h3>
+  <p>Your account is a <b>public/private key pair</b>. The public side, your <b>address</b> (like <code>0x2356…Aa99</code>), works like an account number anyone can send to. The private key signs transactions and proves they came from you. There is no "forgot password": whoever holds the private key controls the account. A <b>wallet</b> (MetaMask, Core) is software that stores your keys and asks you before signing.</p>
+
+  <h3>3. Transactions and gas</h3>
+  <p>Every change to the database is a signed <b>transaction</b>. Writing costs a small fee called <b>gas</b>, paid in the chain's native coin (AVAX on Avalanche). Gas pays the nodes and stops spam. Reading is free.</p>
+
+  <h3>4. Smart contracts are programs on the chain</h3>
+  <p>A <b>smart contract</b> is code deployed to the blockchain at its own address. It has state (variables) and functions. Anyone can call its functions, every node runs the same code, and once deployed it can't be changed. Contracts are usually written in <b>Solidity</b> and run on the <b>EVM</b> (Ethereum Virtual Machine).</p>
+  <div class="analogy"><span class="label">CS analogy</span>A class instance running on a computer nobody owns. Its fields are public, its methods are callable by anyone, and every call is logged forever. The EVM is to Solidity what the JVM is to Java.</div>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>02</b></span></div>
+</section>
+
+<!-- ============ 02 BLOCKCHAIN (2) ============ -->
+<section class="page">
+  <p class="eyebrow"><b>02</b> / Blockchain for a CS student</p>
+  <h3 style="margin-top:0">5. Stablecoins are digital dollars</h3>
+  <p>A <b>stablecoin</b> such as USDC is a token pegged to $1. It lives in a smart contract that tracks balances (a table of address → amount). Leash uses stablecoins so prices stay in dollars. USDC has 6 decimal places, so $1.50 is stored as the integer <code>1500000</code>.</p>
+
+  <h3>6. Signatures prove intent without sharing secrets</h3>
+  <p>A key can <b>sign</b> any message. Anyone can verify the signature against the public address, but nobody can forge it. <b>EIP-712</b> is a standard for signing structured data (like a JSON object with types) so wallets can show what you're signing. Leash agents sign "pay X dollars to Y for URL Z" messages this way.</p>
+
+  <h3>7. Testnet vs mainnet</h3>
+  <p>Every major blockchain has a <b>mainnet</b> (real money) and a <b>testnet</b> (identical, but the money is free and worthless). Think staging vs production. Leash runs on <b>Fuji</b>, Avalanche's testnet. Test coins come from a <b>faucet</b>, a website that hands them out.</p>
+
+  <h3>8. Avalanche</h3>
+  <p><b>Avalanche</b> is a blockchain network built by Ava Labs. Its <b>C-Chain</b> runs the EVM, so Solidity contracts and Ethereum tools work unchanged. Transactions are final in about two seconds and fees are fractions of a cent. That speed and cost is what makes paying per API request practical.</p>
+
+  <h3>9. Block explorers</h3>
+  <p>A <b>block explorer</b> (for Fuji: <b>testnet.snowtrace.io</b>) is a website for browsing the chain: every transaction, contract and balance. When Leash shows a payment link, it opens there. That's how anyone can verify a payment really happened.</p>
+
+  <div class="folio"><span>Leash · Complete guide</span><span><b>02</b></span></div>
+</section>
+
+<section class="page">
+  <p class="eyebrow"><b>02</b> / Blockchain for a CS student</p>
+  <h3 style="margin-top:0">10. Two newer standards Leash uses</h3>
+  <div class="grid2">
+    <div class="card"><h4>x402</h4><p>HTTP has had a status code <b>402 Payment Required</b> since the 1990s, but nothing used it. x402 defines what goes in that response (price, who to pay, how) and which header carries the payment back. It turns any API into a pay-per-request API.</p></div>
+    <div class="card"><h4>ERC-8004</h4><p>A standard on-chain registry of AI agents. Each agent gets an ID and a link to an "agent card" (a JSON file) describing it. Leash's agent cards show each agent's live spending rules, so a service can check them before doing business.</p></div>
+  </div>
+
+  <h3>How it all fits together</h3>
+  <table>
+    <tr><th>Concept</th><th>In Leash</th></tr>
+    <tr><td>Smart contract</td><td>LeashVault holds the money and enforces the rules</td></tr>
+    <tr><td>Key pair</td><td>The owner has a wallet; each agent has its own key</td></tr>
+    <tr><td>Signature</td><td>The agent signs each payment request (EIP-712)</td></tr>
+    <tr><td>Stablecoin</td><td>Payments are in test USDC (tUSDC)</td></tr>
+    <tr><td>Gas</td><td>Paid by our facilitator, so agents never need AVAX</td></tr>
+    <tr><td>x402</td><td>How APIs ask for payment and agents pay</td></tr>
+    <tr><td>Explorer</td><td>Every payment links to Snowtrace as proof</td></tr>
+  </table>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>02</b></span></div>
+</section>
+
+<!-- ============ 03 PROBLEM ============ -->
+<section class="page">
+  <p class="eyebrow"><b>03</b> / The problem</p>
+  <h2>A prompt is not a <span class="hl">spending limit</span></h2>
+  <p class="lead">Agents are moving from answering questions to doing things, and doing things costs money: a data feed, a model call, a booking. Every one of those needs a way to pay.</p>
+
+  <h3>Today's options are both bad</h3>
+  <div class="grid2">
+    <div class="card"><p class="num">OPTION A</p><h4>Hand over a card or a funded wallet</h4><p>Fast, but the agent now controls real money. A bug, a malicious website that tricks the agent (prompt injection), or a leaked key can empty it in minutes. Telling the model "spend less than $10" is just text it might ignore.</p></div>
+    <div class="card"><p class="num">OPTION B</p><h4>Approve every payment by hand</h4><p>Safe, but now a human clicks "approve" for every $0.01 API call. The agent is no longer autonomous, which defeats the point of having one.</p></div>
+  </div>
+
+  <h3>What's actually needed</h3>
+  <p>The same controls companies already use for employees with expense cards, but enforced by something the agent can't talk its way past:</p>
+  <ul>
+    <li>A maximum per purchase</li>
+    <li>A daily budget</li>
+    <li>A list of approved vendors</li>
+    <li>Manager sign-off above a threshold</li>
+    <li>The ability to freeze the card instantly</li>
+  </ul>
+  <p>Leash implements exactly these five controls in a smart contract. Because the contract enforces them, not the agent's prompt and not a server we control, they hold even if the agent is buggy, tricked or stolen.</p>
+
+  <h3>Why now, and why Avalanche</h3>
+  <p>Paying per request only works if payments are fast and nearly free. On Avalanche a payment is final in about two seconds and costs a fraction of a cent. Avalanche is also actively backing this space: it ran a dedicated hackathon for x402 and ERC-8004, and teaches x402 in its Builder Academy.</p>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>03</b></span></div>
+</section>
+
+<!-- ============ 04 HOW (1) ============ -->
+<section class="page">
+  <p class="eyebrow"><b>04</b> / How Leash works</p>
+  <h2>Five rules, one vault</h2>
+  <p class="lead">There are four parties. The <b>owner</b> funds a vault. The <b>agent</b> wants to buy things. The <b>seller</b> runs a paid API. The <b>facilitator</b> submits payments to the chain and pays the gas.</p>
+
+  <svg viewBox="0 0 600 250" width="100%" style="margin:1mm 0 4mm">
+    <defs>
+      <marker id="a2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#0c0c0e"/></marker>
+      <marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ec5212"/></marker>
+    </defs>
+    <g font-size="11">
+      <rect x="10" y="10" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="24" y="33" font-weight="600">Owner</text><text x="24" y="52" fill="#5d5d68" font-size="9.5">wallet · sets the rules</text>
+      <rect x="225" y="92" width="150" height="66" rx="6" fill="#fdeee7" stroke="#ec5212"/><text x="239" y="116" font-weight="600">LeashVault</text><text x="239" y="134" fill="#5d5d68" font-size="9.5">contract on Avalanche</text><text x="239" y="148" fill="#5d5d68" font-size="9.5">holds funds · checks rules</text>
+      <rect x="10" y="182" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="24" y="205" font-weight="600">Agent</text><text x="24" y="224" fill="#5d5d68" font-size="9.5">own key · holds no money</text>
+      <rect x="440" y="182" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="454" y="205" font-weight="600">Seller (paid API)</text><text x="454" y="224" fill="#5d5d68" font-size="9.5">charges per request</text>
+      <rect x="440" y="10" width="150" height="58" rx="6" fill="#fff" stroke="#dcdce2"/><text x="454" y="33" font-weight="600">Facilitator</text><text x="454" y="52" fill="#5d5d68" font-size="9.5">submits payments · pays gas</text>
+      <path d="M160 39 C 220 39, 240 60, 260 92" fill="none" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="170" y="62" fill="#5d5d68" font-size="9">deposit + rules</text>
+      <line x1="160" y1="211" x2="436" y2="211" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="230" y="204" fill="#5d5d68" font-size="9">1. request · 3. signed intent</text>
+      <line x1="436" y1="226" x2="164" y2="226" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="232" y="242" fill="#5d5d68" font-size="9">2. 402 price · 6. data + receipt</text>
+      <line x1="515" y1="182" x2="515" y2="72" stroke="#0c0c0e" marker-end="url(#a2)"/><text x="522" y="130" fill="#5d5d68" font-size="9">4. settle</text>
+      <path d="M440 50 C 400 60, 390 80, 372 98" fill="none" stroke="#ec5212" marker-end="url(#a3)"/><text x="404" y="86" fill="#ec5212" font-size="9">5. pay()</text>
+      <path d="M375 140 C 420 150, 440 165, 470 180" fill="none" stroke="#ec5212" stroke-dasharray="3 3" marker-end="url(#a3)"/><text x="395" y="170" fill="#ec5212" font-size="9">money</text>
+    </g>
+  </svg>
+
+  <h3>The five rules</h3>
+  <table>
+    <tr><th>Rule</th><th>What it does</th><th>Demo agent</th></tr>
+    <tr><td>Per-payment cap</td><td>No single payment above this amount</td><td>$5</td></tr>
+    <tr><td>Daily budget</td><td>Total spend per rolling 24 hours</td><td>$25</td></tr>
+    <tr><td>Allowed merchants</td><td>Only these seller addresses can be paid (optional)</td><td>1 merchant</td></tr>
+    <tr><td>Approval threshold</td><td>At or above this, the owner must approve first</td><td>$1</td></tr>
+    <tr><td>Kill switch</td><td>Pause one agent, or every agent at once</td><td>Off</td></tr>
+  </table>
+  <p>The owner sets these per agent and can change them any time. They live in the contract, so they apply to every payment, no matter which app or server the agent uses.</p>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>04</b></span></div>
+</section>
+
+<!-- ============ 04 HOW (2) ============ -->
+<section class="page">
+  <p class="eyebrow"><b>04</b> / How Leash works</p>
+  <h3 style="margin-top:0">A payment, step by step</h3>
+  <ol class="steps">
+    <li><b>Request.</b> The agent calls <code>GET /api/paid/avax-price</code> like any HTTP request.</li>
+    <li><b>402 Payment Required.</b> The API answers with an offer: price $0.01, pay to <code>0x7836…</code>, scheme <code>leash</code>, vault address.</li>
+    <li><b>Signed intent.</b> The agent's SDK builds a message (agent, seller, amount, URL, a one-time random number called a <b>nonce</b>, and an expiry) and signs it. It retries the request with the signature in the <code>X-PAYMENT</code> header.</li>
+    <li><b>Dry run.</b> The API passes it to the facilitator, which first calls the vault's free, read-only <code>checkIntent</code>. If any rule fails, the payment is refused right there and nothing touches the chain.</li>
+    <li><b>Settle.</b> If the dry run passes, the facilitator sends the real <code>pay</code> transaction and pays the gas. The vault re-checks every rule, moves the stablecoins from the owner's balance to the seller, and records the payment.</li>
+    <li><b>Response.</b> The API returns <b>200 OK</b> with the data and an <code>X-PAYMENT-RESPONSE</code> header holding the transaction hash.</li>
+  </ol>
+
+  <h3>What the vault checks, in order</h3>
+  <ul>
+    <li>The signature really comes from this agent's key</li>
+    <li>The nonce hasn't been used before (so a payment can't be replayed) and the message hasn't expired</li>
+    <li>The agent is registered and active, and its owner hasn't hit the kill switch</li>
+    <li>The seller is on the allowed list, if the owner turned that on</li>
+    <li>The amount is within the per-payment cap and the remaining daily budget</li>
+    <li>The owner's vault balance covers it</li>
+  </ul>
+
+  <h3>When a payment needs approval</h3>
+  <p>If the amount is at or above the approval threshold, the vault doesn't pay. It opens an <b>approval request</b> and the API answers 402 with a request number. The owner sees it in the dashboard and clicks <b>Approve and pay</b> (or Reject). Once approved, the agent asks again with the header <code>X-LEASH-APPROVAL: &lt;request number&gt;</code>, the API confirms the approval on-chain, and the agent gets its data. Requests expire after 24 hours.</p>
+
+  <h3>Why a leaked agent key isn't a disaster</h3>
+  <p>The agent's key can only sign requests. It can't withdraw, can't change rules and can't pay anyone off the list. The worst a thief can do is spend up to the daily budget with approved sellers, and the owner can pause the agent in one click. To prove it, <b>the demo agent's private key is published in our code</b>. Anyone can use it, and the rules still hold.</p>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>04</b></span></div>
+</section>
+
+<!-- ============ 05 UNDER THE HOOD ============ -->
+<section class="page">
+  <p class="eyebrow"><b>05</b> / Under the hood</p>
+  <h2>Four building blocks</h2>
+
+  <div class="grid2">
+    <div class="card"><p class="num">01 · SOLIDITY</p><h4>LeashVault contract</h4><p>Holds owners' stablecoins and every agent's rules. Has no admin and no upgrade path: nobody, including us, can move funds or edit rules. Agents can be normal keys or smart-contract wallets (ERC-1271). Covered by 26 automated tests.</p></div>
+    <div class="card"><p class="num">02 · TYPESCRIPT</p><h4>@leash/sdk</h4><p>Three pieces: <code>createLeashFetch</code> for agents (a drop-in <code>fetch</code> that pays automatically), <code>withPayment</code> for sellers (wraps a route so it charges), and <code>createFacilitator</code> (verifies and settles). Tested end to end on a local chain.</p></div>
+    <div class="card"><p class="num">03 · SERVER</p><h4>Hosted facilitator</h4><p>Standard x402 endpoints at <code>/api/facilitator</code> (<code>verify</code>, <code>settle</code>, <code>supported</code>). Its key only pays gas; it can't touch user funds. Refused payments are caught in the dry run, so they cost nothing.</p></div>
+    <div class="card"><p class="num">04 · NEXT.JS</p><h4>Web app</h4><p>Landing page, owner dashboard, agent playground and developer docs. Also hosts six paid demo APIs with real data, the ERC-8004 agent cards and a read-only RPC proxy. Light and dark themes.</p></div>
+  </div>
+
+  <h3>The contract's main functions</h3>
+  <table>
+    <tr><th>Function</th><th>Who calls it</th><th>What it does</th></tr>
+    <tr><td><code>deposit</code> / <code>withdraw</code></td><td>Owner</td><td>Move stablecoins in or out of the vault</td></tr>
+    <tr><td><code>registerAgent</code></td><td>Owner</td><td>Give an agent key its rules and allowed sellers</td></tr>
+    <tr><td><code>updatePolicy</code>, <code>setPayees</code></td><td>Owner</td><td>Change limits or the seller list</td></tr>
+    <tr><td><code>setOwnerPaused</code></td><td>Owner</td><td>Kill switch: pause every agent</td></tr>
+    <tr><td><code>pay</code></td><td>Anyone (the facilitator)</td><td>Submit an agent-signed payment; the vault checks it</td></tr>
+    <tr><td><code>checkIntent</code></td><td>Anyone (free)</td><td>Dry run that returns the exact reason a payment would fail</td></tr>
+    <tr><td><code>approveRequest</code> / <code>rejectRequest</code></td><td>Owner</td><td>Resolve a payment waiting for approval</td></tr>
+  </table>
+
+  <h3>Deployed on Avalanche Fuji <span class="label" style="margin-left:2mm">Solidity · OpenZeppelin · viem · Next.js · Vercel</span></h3>
+  <table>
+    <tr><th>Item</th><th>Address</th></tr>
+    <tr><td>LeashVault</td><td class="mono">0x03fAE2A9e995886de4292CB8de6A85671855034c</td></tr>
+    <tr><td>Test USDC (tUSDC)</td><td class="mono">0x1fF67f5527a8401e7b24DfB0D65cadE61c105604</td></tr>
+    <tr><td>ERC-8004 registry</td><td class="mono">0x8004A818BFB912233c491871b3d84c89A494BD9e</td></tr>
+    <tr><td>Demo agent (#371)</td><td class="mono">0x23560d87d3b2522f21fcbe85BfFF0fC2C341Aa99</td></tr>
+  </table>
+
+  <div class="folio"><span>Leash · Complete guide</span><span><b>05</b></span></div>
+</section>
+
+<!-- ============ 06 TOUR: LANDING ============ -->
+<section class="page">
+  <p class="eyebrow"><b>06</b> / Tour of the website</p>
+  <h2>The landing page</h2>
+  <p class="lead">Explains Leash in under a minute. Everything on it is read live from the chain.</p>
+  <img class="shot" style="width:86%" src="img/home-hero-dark.png">
+  <p class="shot-cap">Hero · the demo agent's live rules on the right · real payments scrolling below</p>
+  <div class="grid2">
+    <div><img class="shot" src="img/home-rules-dark.png"><p class="shot-cap">01 Rules · the five controls</p></div>
+    <div><img class="shot" src="img/home-flow-dark.png"><p class="shot-cap">02 Flow · steps and a real run</p></div>
+  </div>
+  <table>
+    <tr><th>Section</th><th>What it shows</th></tr>
+    <tr><td>Hero</td><td>The one-line pitch and the public demo agent's rules, read from the contract</td></tr>
+    <tr><td>Latest payments</td><td>A live ticker of real payments; each opens on Snowtrace</td></tr>
+    <tr><td>01 Rules</td><td>The five controls an owner can set</td></tr>
+    <tr><td>02 Flow</td><td>The x402 payment steps and a terminal replay of a real demo run</td></tr>
+    <tr><td>03 Live</td><td>Running totals from the chain: payments, volume, agents, approvals</td></tr>
+    <tr><td>04 Build</td><td>The few lines of code a developer needs</td></tr>
+  </table>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>06</b></span></div>
+</section>
+
+<!-- ============ 06 TOUR: PLAYGROUND ============ -->
+<section class="page">
+  <p class="eyebrow"><b>06</b> / Tour of the website</p>
+  <h2>The playground</h2>
+  <p class="lead">The proof. Anyone can run the public demo agent against six real paid APIs and watch each payment get paid, held or refused, with no wallet.</p>
+  <img class="shot" style="width:82%" src="img/playground-approved-dark.png">
+  <p class="shot-cap">A real run: paid, held for approval, refused twice, then approved by the owner and delivered</p>
+  <table>
+    <tr><th>Paid API</th><th>Price</th><th>Result</th><th>What it proves</th></tr>
+    <tr><td>AVAX price</td><td>$0.01</td><td><span class="ok">pays</span></td><td>Small payments go through automatically</td></tr>
+    <tr><td>Network stats</td><td>$0.02</td><td><span class="ok">pays</span></td><td>Same, with live blockchain data</td></tr>
+    <tr><td>Summarize text</td><td>$0.05</td><td><span class="ok">pays</span></td><td>POST requests work too</td></tr>
+    <tr><td>Market report</td><td>$1.50</td><td><span class="warn">needs approval</span></td><td>Above $1, the owner signs off first</td></tr>
+    <tr><td>Bulk dataset</td><td>$8.00</td><td><span class="bad">refused</span></td><td>Above the $5 cap, the vault says no</td></tr>
+    <tr><td>Unknown vendor</td><td>$0.10</td><td><span class="bad">refused</span></td><td>Sellers off the list can't be paid</td></tr>
+  </table>
+  <p>The log on the right shows the whole x402 exchange: the request, the 402 price, the signature, the on-chain result and the response. Payment lines link to Snowtrace. The card on the left shows the agent's rules and how much it has spent today.</p>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>06</b></span></div>
+</section>
+
+<!-- ============ 06 TOUR: DASHBOARD + DOCS ============ -->
+<section class="page">
+  <p class="eyebrow"><b>06</b> / Tour of the website</p>
+  <h2>Dashboard and docs</h2>
+  <div class="grid2">
+    <div><img class="shot" src="img/dashboard-light.png"><p class="shot-cap">Dashboard before connecting a wallet</p></div>
+    <div><img class="shot" src="img/docs-light.png"><p class="shot-cap">Developer docs</p></div>
+  </div>
+  <h3>The dashboard (for owners)</h3>
+  <p>Connect a wallet such as MetaMask or Core and you get your agents' treasury:</p>
+  <ul>
+    <li><b>Fund the vault.</b> Mint free test USDC, deposit it, withdraw any time.</li>
+    <li><b>Create an agent.</b> Name it, generate its key in the browser (shown once, never sent anywhere), set the five rules, and optionally register its ERC-8004 identity.</li>
+    <li><b>Approve payments.</b> Requests above the threshold appear under "Needs approval" with Approve and Reject buttons.</li>
+    <li><b>Kill switch.</b> "Pause all agents" stops every agent in one transaction.</li>
+    <li><b>Agent pages.</b> Edit an agent's rules and sellers, pause or remove it, view its agent card and its own history.</li>
+    <li><b>Activity.</b> Every deposit, payment and rule change, read straight from the chain.</li>
+  </ul>
+  <h3>The docs (for developers)</h3>
+  <p>Contract addresses, copy-paste code for agents and sellers, the exact message an agent signs, and the list of checks the vault runs.</p>
+  <div class="grid2" style="margin-top:4mm">
+    <div><img class="shot" src="img/home-live-light.png"><p class="shot-cap">Light theme · live totals from the chain</p></div>
+    <div style="display:flex;gap:4mm;align-items:flex-start"><img class="shot" style="width:45%" src="img/mobile-hero-dark.png"><p class="muted" style="font-size:9pt">Every page works on phones and in both light and dark mode. The theme follows your system until you pick one with the toggle in the header.</p></div>
+  </div>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>06</b></span></div>
+</section>
+
+<!-- ============ 07 USE IT TODAY ============ -->
+<section class="page">
+  <p class="eyebrow"><b>07</b> / Use it today</p>
+  <h2>Four ways in</h2>
+  <p class="lead">Leash is live on a testnet, so everything below works now with free test money.</p>
+
+  <h3>As a visitor (no setup, 30 seconds)</h3>
+  <ol class="steps">
+    <li>Open <b>leash-pi.vercel.app/playground</b>.</li>
+    <li>Press <b>Run all APIs</b>. Watch three payments go through, one wait for approval and two get refused.</li>
+    <li>Press <b>Approve as owner</b> on the waiting request. The agent receives the report.</li>
+    <li>Click any payment link to see it on Snowtrace.</li>
+  </ol>
+
+  <h3>As an owner (about 5 minutes)</h3>
+  <ol class="steps">
+    <li>Install MetaMask or Core and add the Avalanche Fuji network (the site offers a one-click switch).</li>
+    <li>Get a little free test AVAX for gas from <b>build.avax.network/console/primary-network/faucet</b>.</li>
+    <li>Open the dashboard, connect, press <b>Get 100 test USDC</b>, then <b>Deposit</b>.</li>
+    <li>Press <b>New agent</b>, set its rules, and copy the key it shows you.</li>
+    <li>In the playground, open "Use your own agent key instead" and paste it to drive your own agent.</li>
+  </ol>
+
+  <h3>As a developer building an agent</h3>
+<pre><span class="c">// npm: @leash/sdk + viem</span>
+const pay = createLeashFetch({ account: privateKeyToAccount(LEASH_AGENT_KEY) });
+const res = await pay(<span class="a">"https://leash-pi.vercel.app/api/paid/avax-price"</span>);</pre>
+
+  <h3>As a seller charging for an API</h3>
+<pre>export const GET = withPayment(paywall, { price: <span class="a">"$0.01"</span>, description: "Live data" },
+  () =&gt; Response.json(data));</pre>
+  <p class="muted" style="font-size:9.4pt">The repository includes a 40-line example agent (<code>examples/agent</code>) that pays for all six demo APIs from the command line.</p>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>07</b></span></div>
+</section>
+
+<!-- ============ 08 ACHIEVED ============ -->
+<section class="page">
+  <p class="eyebrow"><b>08</b> / What we achieved</p>
+  <h2>Built, deployed, proven</h2>
+  <div class="grid3" style="margin-bottom:5mm">
+    <div class="card"><p class="stat">26</p><p>contract tests passing</p></div>
+    <div class="card"><p class="stat">5</p><p>end-to-end SDK tests passing</p></div>
+    <div class="card"><p class="stat">~2s</p><p>from request to settled payment</p></div>
+  </div>
+  <h3>Done and live</h3>
+  <ul>
+    <li>LeashVault deployed on Avalanche Fuji, source verified on Sourcify</li>
+    <li>All five rules enforced on-chain, plus approvals, kill switch and replay protection</li>
+    <li>A working x402 payment scheme, with a hosted facilitator anyone can use</li>
+    <li>A TypeScript SDK for agents, sellers and facilitators</li>
+    <li>A live website: landing page, owner dashboard, playground and docs, in light and dark mode</li>
+    <li>Six paid APIs with real data, each demonstrating a different rule</li>
+    <li>ERC-8004 identity: the demo agent is registered as agent #371</li>
+    <li>Every flow tested live: paid, refused over cap, refused off-list, approved</li>
+  </ul>
+  <h3>Honest limits at this stage</h3>
+  <ul>
+    <li>Runs on the Fuji testnet with test USDC. Nothing here moves real money.</li>
+    <li>The contract has not been audited by a third party.</li>
+    <li>The "Run agent" button (a Claude-powered agent that picks its own purchases) is built but switched off until an API key is added.</li>
+    <li>The demo APIs are ours. Outside sellers would add Leash with the SDK.</li>
+  </ul>
+  <h3>What comes next</h3>
+  <ul>
+    <li>Mainnet launch with Circle's real USDC, after an audit</li>
+    <li>Support for the standard x402 "exact" scheme so any existing x402 seller works</li>
+    <li>Budgets per seller and per category, plus email or Telegram alerts for approvals</li>
+    <li>Reputation feedback to the ERC-8004 registry after each paid call</li>
+    <li>An MCP server so any MCP-capable AI agent can pay through Leash</li>
+  </ul>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>08</b></span></div>
+</section>
+
+<!-- ============ 09 GLOSSARY ============ -->
+<section class="page">
+  <p class="eyebrow"><b>09</b> / Glossary</p>
+  <h2>Every term</h2>
+  <table>
+    <tr><td>Address</td><td>The public identifier of an account or contract, like <code>0x2356…</code></td></tr>
+    <tr><td>Agent</td><td>An AI program acting on someone's behalf; in Leash, it has its own key but no money</td></tr>
+    <tr><td>Approval request</td><td>A payment above the threshold, waiting for the owner to approve or reject</td></tr>
+    <tr><td>AVAX</td><td>Avalanche's native coin, used to pay gas</td></tr>
+    <tr><td>Avalanche / C-Chain</td><td>The blockchain Leash runs on / its EVM-compatible chain</td></tr>
+    <tr><td>Block / blockchain</td><td>A batch of transactions / the hash-linked chain of them, copied across many nodes</td></tr>
+    <tr><td>Block explorer</td><td>A website for browsing the chain (Snowtrace for Fuji)</td></tr>
+    <tr><td>EIP-712</td><td>A standard for signing typed, human-readable data</td></tr>
+    <tr><td>ERC-1271</td><td>A standard that lets smart-contract wallets produce signatures</td></tr>
+    <tr><td>ERC-8004</td><td>An on-chain registry giving AI agents an ID and an agent card</td></tr>
+    <tr><td>EVM</td><td>Ethereum Virtual Machine, the runtime that executes smart contracts</td></tr>
+    <tr><td>Facilitator</td><td>The x402 service that checks and submits payments and pays the gas</td></tr>
+    <tr><td>Faucet</td><td>A website that gives out free testnet coins</td></tr>
+    <tr><td>Fuji</td><td>Avalanche's testnet</td></tr>
+    <tr><td>Gas</td><td>The fee for writing to the blockchain</td></tr>
+    <tr><td>Kill switch</td><td>Pausing all of an owner's agents at once</td></tr>
+    <tr><td>Mainnet / testnet</td><td>The real network / a copy with free, worthless coins</td></tr>
+    <tr><td>Nonce</td><td>A one-time random number that stops a signed payment being reused</td></tr>
+    <tr><td>Private key</td><td>The secret that signs transactions; whoever has it controls the account</td></tr>
+    <tr><td>Smart contract</td><td>A program deployed on the blockchain that anyone can call</td></tr>
+    <tr><td>Solidity</td><td>The main language for EVM smart contracts</td></tr>
+    <tr><td>Stablecoin / USDC</td><td>A token worth $1; tUSDC is Leash's test version</td></tr>
+    <tr><td>Transaction</td><td>A signed request that changes blockchain state</td></tr>
+    <tr><td>Vault</td><td>LeashVault, the contract holding owners' funds and agents' rules</td></tr>
+    <tr><td>Wallet</td><td>Software that stores keys and signs, such as MetaMask or Core</td></tr>
+    <tr><td>x402</td><td>A standard for paying per HTTP request using status 402</td></tr>
+  </table>
+  <div class="folio"><span>Leash · Complete guide</span><span><b>09</b></span></div>
+</section>
+
+</body>
+</html>
