@@ -10,7 +10,7 @@ Built for the Team1 Pakistan Basecamp Hackathon (Avalanche × GIKI), tracks: **A
 
 | | |
 |---|---|
-| Live app | _see deployment URL below_ |
+| Live app | https://leash-pi.vercel.app |
 | Network | Avalanche Fuji C-Chain (43113) |
 | LeashVault | [`0x03fAE2A9e995886de4292CB8de6A85671855034c`](https://testnet.snowtrace.io/address/0x03fAE2A9e995886de4292CB8de6A85671855034c) |
 | Test stablecoin (tUSDC) | [`0x1fF67f5527a8401e7b24DfB0D65cadE61c105604`](https://testnet.snowtrace.io/address/0x1fF67f5527a8401e7b24DfB0D65cadE61c105604) |
@@ -103,7 +103,7 @@ export const GET = withPayment(paywall, { price: "$0.01", description: "Live dat
 
 ### The public demo agent
 
-Its private key is in [`apps/web/lib/demo.ts`](apps/web/lib/demo.ts) **on purpose**. On-chain it can pay only the Leash demo merchant, at most $5 per payment and $3 per day, and anything from $1 up waits for approval. That is the point of Leash: a leaked agent key is a small, bounded problem.
+Its private key is in [`apps/web/lib/demo.ts`](apps/web/lib/demo.ts) **on purpose**. On-chain it can pay only the Leash demo merchant, at most $5 per payment and $25 per day, and anything from $1 up waits for approval. That is the point of Leash: a leaked agent key is a small, bounded problem.
 
 ## Run it locally
 

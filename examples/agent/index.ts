@@ -4,7 +4,7 @@
  *   LEASH_AGENT_KEY=0x... LEASH_API=https://your-leash-app pnpm start
  *
  * Without LEASH_AGENT_KEY it uses the public demo agent, whose key is published on
- * purpose: its on-chain policy caps it at $3 a day, paid only to the demo merchant.
+ * purpose: its on-chain policy caps it at $25 a day, paid only to the demo merchant.
  */
 import { privateKeyToAccount } from "viem/accounts";
 import type { Hex } from "viem";

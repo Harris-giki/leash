@@ -6,7 +6,7 @@
 
 ## Links
 
-- Live app: _deployment URL_
+- Live app: https://leash-pi.vercel.app
 - Repository: https://github.com/Harris-giki/leash
 - LeashVault (Fuji): https://testnet.snowtrace.io/address/0x03fAE2A9e995886de4292CB8de6A85671855034c
 - Test stablecoin tUSDC (Fuji): https://testnet.snowtrace.io/address/0x1fF67f5527a8401e7b24DfB0D65cadE61c105604
@@ -31,7 +31,7 @@ Leash puts the limits on-chain, where the agent can't argue with them.
 1. `LeashVault.sol` — treasury, per-agent policies, allow-lists, approvals, kill switch, ERC-1271 support, no admin key. 26 unit tests.
 2. `@leash/sdk` — `createLeashFetch` for agents, `withPayment` for sellers, `createFacilitator` for x402 settlement. End-to-end test on a local chain.
 3. Web app — landing page with live on-chain stats, owner dashboard, agent playground, six paid demo APIs with real data, hosted facilitator, ERC-8004 agent cards.
-4. A public demo agent whose key is published on purpose, capped at $3/day to one merchant: "try to drain it."
+4. A public demo agent whose key is published on purpose, capped at $25/day to one merchant: "try to drain it."
 5. A CLI example agent.
 
 ## How it maps to the judging criteria
