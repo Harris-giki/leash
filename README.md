@@ -15,7 +15,8 @@ Built for the Team1 Pakistan Basecamp Hackathon (Avalanche × GIKI), tracks: **A
 | LeashVault | [`0x03fAE2A9e995886de4292CB8de6A85671855034c`](https://testnet.snowtrace.io/address/0x03fAE2A9e995886de4292CB8de6A85671855034c) |
 | Test stablecoin (tUSDC) | [`0x1fF67f5527a8401e7b24DfB0D65cadE61c105604`](https://testnet.snowtrace.io/address/0x1fF67f5527a8401e7b24DfB0D65cadE61c105604) |
 | ERC-8004 Identity Registry | [`0x8004A818BFB912233c491871b3d84c89A494BD9e`](https://testnet.snowtrace.io/address/0x8004A818BFB912233c491871b3d84c89A494BD9e) |
-| Public demo agent | `0x23560d87d3b2522f21fcbe85BfFF0fC2C341Aa99` |
+| Public demo agent | `0x23560d87d3b2522f21fcbe85BfFF0fC2C341Aa99` — ERC-8004 agent #371 |
+| Source verification | [Sourcify (exact match)](https://repo.sourcify.dev/contracts/full_match/43113/0x03fAE2A9e995886de4292CB8de6A85671855034c/) |
 
 ---
 
